@@ -59,6 +59,19 @@ button{font-family:inherit;cursor:pointer;border:0}
 .mk-p{font-size:22px;font-weight:800;margin:6px 0 2px}
 .mk svg{width:100%;height:36px;margin-top:6px;display:block}
 
+/* 주제 섹션 */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.topic{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:var(--gray-weak);text-align:left;transition:.15s;border:2px solid transparent}
+.topic:hover{background:#EAEDF0}
+.topic .ti{font-size:22px;line-height:1}
+.topic .tn{font-size:14px;font-weight:700;color:var(--text);display:block}
+.topic .tc{font-size:12px;color:var(--muted);font-weight:600}
+.topic .tc b{color:var(--red);font-weight:700}
+.topic.act{background:var(--blue-weak);border-color:var(--blue)}
+.topic.act .tn{color:var(--blue)}
+.sec-title{font-size:20px;font-weight:800;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-title small{font-size:13px;color:var(--muted);font-weight:600}
+
 /* 피드 */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .tab{height:36px;padding:0 14px;border-radius:999px;background:var(--gray-weak);color:var(--sub);font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
@@ -144,6 +157,8 @@ button{font-family:inherit;cursor:pointer;border:0}
   </section>
 
   <section class="card">
+    <div class="topics" id="topics"></div>
+    <div class="sec-title" id="secTitle"></div>
     <div class="tabs" id="tabs"></div>
     <div class="search"><input id="q" placeholder="제목·출처 검색 (예: CHPS, 용량시장, 열요금)"></div>
     <div class="list" id="list"></div>
@@ -179,6 +194,19 @@ const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JS
                set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 const getJSON = async p => { const r = await fetch(p+'?t='+Date.now(), {cache:'no-store'}); if (!r.ok) throw new Error(p); return r.json(); };
+// 주제 섹션: 제목·출처에 아래 단어가 들어가면 해당 섹션에 표시 (한 글이 여러 섹션에 들어갈 수 있음)
+const TOPICS = [
+  {k:'all',   i:'🗂️', n:'전체',          kw:[]},
+  {k:'heat',  i:'🔥', n:'집단에너지·열',  kw:['집단에너지','열병합','지역난방','난방','열공급','열요금','열산업','열배관','CHP']},
+  {k:'h2',    i:'💧', n:'수소·CHPS',     kw:['수소','CHPS','청정수소','암모니아','혼소','수소전소','수소 전소','연료전지']},
+  {k:'power', i:'⚡', n:'전력시장·SMP',   kw:['SMP','전력시장','전력거래','계통','전력수급','수급','전력망','송전','전기요금','발전사업','발전설비','전력']},
+  {k:'gas',   i:'🔵', n:'LNG·가스',      kw:['LNG','천연가스','가스','용량시장','도시가스','연료비']},
+  {k:'policy',i:'📋', n:'정책·계획·법령', kw:['기본계획','전기본','입법예고','고시','시행령','시행규칙','법률','개정','지침','규칙']},
+  {k:'renew', i:'🌱', n:'재생·분산에너지', kw:['재생에너지','신재생','태양광','풍력','분산에너지','REC','ESS','탄소중립']},
+];
+const inTopic = (i, t) => t.k==='all' || t.kw.some(w => (i.title+' '+i.source+' '+(i.org||'')).toLowerCase().includes(w.toLowerCase()))
+  || (t.k==='policy' && i.category==='law');
+let topic = store.get('topic','all');
 let items = [], tab = 'all', shown = 60, smpMode = 'today', market = null;
 let known = null;                                   // 이번 세션에서 본 id
 let lastVisit = store.get('lastVisit', null);       // 직전 방문 시각 → NEW 표시
@@ -187,14 +215,25 @@ const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;',
 const fmt = (v,d=2) => v==null ? '-' : Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
 
 /* ── 피드 ── */
+function renderTopics(){
+  $('#topics').innerHTML = TOPICS.map(t => { const arr = items.filter(i=>inTopic(i,t));
+    const nw = arr.filter(isNew).length;
+    return `<button class="topic ${t.k===topic?'act':''}" data-t="${t.k}"><span class="ti">${t.i}</span>
+      <span><span class="tn">${t.n}</span><span class="tc">${arr.length}건${nw?` · <b>새 글 ${nw}</b>`:''}</span></span></button>`; }).join('');
+  const cur = TOPICS.find(x=>x.k===topic) || TOPICS[0];
+  $('#secTitle').innerHTML = `${cur.i} ${cur.n} <small>${filtered().length}건</small>`;
+}
 function renderTabs(){
-  const cnt = {all:items.length, imp:items.filter(i=>i.important).length};
-  for (const k of ['notice','law','news','bid']) cnt[k] = items.filter(i=>i.category===k).length;
+  renderTopics();
+  const t = TOPICS.find(x=>x.k===topic) || TOPICS[0], base = items.filter(i=>inTopic(i,t));
+  const cnt = {all:base.length, imp:base.filter(i=>i.important).length};
+  for (const k of ['notice','law','news','bid']) cnt[k] = base.filter(i=>i.category===k).length;
   $('#tabs').innerHTML = TABS.map(([k,n]) => `<button class="tab ${k===tab?'act':''}" data-k="${k}">${n}<span class="c">${cnt[k]}</span></button>`).join('');
 }
 function filtered(){
   const q = $('#q').value.trim().toLowerCase();
-  return items.filter(i => (tab==='all' || (tab==='imp' ? i.important : i.category===tab))
+  const t = TOPICS.find(x=>x.k===topic) || TOPICS[0];
+  return items.filter(i => inTopic(i,t) && (tab==='all' || (tab==='imp' ? i.important : i.category===tab))
     && (!q || (i.title+' '+i.source+' '+i.org).toLowerCase().includes(q)));
 }
 function isNew(i){ return lastVisit && i.first_seen > lastVisit; }
@@ -326,7 +365,8 @@ $('#btnRefresh').onclick = () => { loadFeed(); loadMarket(); loadStatus(); toast
 (() => { const m = location.hostname.match(/^([^.]+)\.github\.io$/); const repo = location.pathname.split('/')[1];
   $('#btnRepo').href = m ? `https://github.com/${m[1]}/${repo}/actions` : 'https://github.com'; })();
 $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (!b) return; tab=b.dataset.k; shown=60; renderTabs(); renderList(); };
-$('#q').oninput = () => { shown=60; renderList(); };
+$('#q').oninput = () => { shown=60; renderList(); renderTopics(); };
+$('#topics').onclick = e => { const b = e.target.closest('.topic'); if (!b) return; topic=b.dataset.t; store.set('topic',topic); shown=60; renderTabs(); renderList(); };
 $('#more').onclick = () => { shown+=60; renderList(); };
 window.addEventListener('resize', () => renderSMP());
 window.addEventListener('beforeunload', () => store.set('lastVisit', new Date(Date.now()+9*3600e3).toISOString().replace('T',' ').slice(0,19)));
