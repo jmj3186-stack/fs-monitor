@@ -4,6 +4,7 @@
    (docs 폴더는 GitHub Pages 대시보드로 공개됨)
 """
 import os
+import re
 import sys
 import json
 import time
@@ -136,42 +137,63 @@ def market_lines(market):
 def link_text(it):
     if it["category"] == "news":
         return f"{esc(it['source'])} 기사 보기"
-    return esc(it["url"])
+    host = it["url"].split("/")[2] if it["url"].count("/") >= 2 else ""
+    return f"{esc(host.replace('www.', ''))} 원문 보기"
 
 
-def notify(items, market, daily=False):
-    """새 글 + SMP·유가를 브리핑 형식의 텔레그램 메시지 한 통으로 보낸다."""
-    items = [i for i in items if should_notify(i)]
-    if not items and not daily:
-        return
-    tag = "아침 브리핑" if daily and not items else "새 글 알림"
-    lines = [f"🔔 <b>[{tag}] 집단에너지 FS 에너지 브리핑</b>",
-             f"조회 시각: {NOW.strftime('%Y.%m.%d %H:%M')} KST"]
-    lines += market_lines(market)
-    if not items:
-        lines += ["", "새로 올라온 공고·고시는 없습니다."]
+def item_lines(group_items):
+    out = []
     for cat in CAT_ORDER:
-        group = [i for i in items if i["category"] == cat]
+        group = [i for i in group_items if i["category"] == cat]
         if not group:
             continue
-        group.sort(key=lambda i: -int(i.get("important", 0)))
-        lines += ([""] if lines[-1] else []) + [f"{CAT_LABEL[cat]} ({len(group)})"]
+        group.sort(key=lambda i: i.get("date", ""), reverse=True)          # 최신순
+        group.sort(key=lambda i: -int(i.get("important", 0)))            # 핵심 먼저
+        out += ([""] if not out or out[-1] else []) + [f"{CAT_LABEL[cat]} ({len(group)})"]
         for it in group:
             star = "⭐ " if it.get("important") else ""
             meta = " · ".join(x for x in [esc(it.get("source", "")),
                                          esc(it.get("org", "")) if it["category"] != "news" else "",
                                          esc(it.get("date", ""))] if x)
-            lines += [f"{star}<b>{esc(it['title'])}</b>", meta,
-                      f"출처: <a href=\"{esc(it['url'])}\">{link_text(it)}</a>", ""]
-    lines += ([""] if lines[-1] else []) + [f"📊 <a href=\"{DASHBOARD}\">대시보드에서 전체 보기</a>"]
-    # 텔레그램 한 통 최대 4096자 → 넘칠 때만 나눠 보냄
-    msg = ""
+            out += [f"{star}<b>{esc(it['title'])}</b>", meta,
+                    f"출처: <a href=\"{esc(it['url'])}\">{link_text(it)}</a>", ""]
+    return out
+
+
+def notify(items, market, daily=False, recent=None):
+    """새 글 + SMP·유가를 브리핑 형식의 텔레그램 메시지 한 통으로 보낸다."""
+    items = [i for i in items if should_notify(i)]
+    if not items and not daily:
+        return
+    tag = "새 글 알림" if items else ("수동 브리핑" if os.environ.get("MANUAL_RUN") == "1" else "아침 브리핑")
+    lines = [f"🔔 <b>[{tag}] 집단에너지 FS 에너지 브리핑</b>",
+             f"조회 시각: {NOW.strftime('%Y.%m.%d %H:%M')} KST"]
+    lines += market_lines(market)
+    if items:
+        lines += item_lines(items)
+    elif recent:
+        lines += ["", f"📌 <b>최근 주요 소식</b> (공고·고시 3일, 핵심 뉴스 24시간 · {len(recent)}건)"] + item_lines(recent)
+    else:
+        lines += ["", "새로 올라온 공고·고시는 없습니다."]
+    while lines and not lines[-1]:
+        lines.pop()
+    lines += ["", f"📊 <a href=\"{DASHBOARD}\">대시보드에서 전체 보기</a>"]
+    # 텔레그램 한 통 최대 4096자 → 넘칠 때만 빈 줄(항목 경계)에서 나눠 보냄
+    blocks, cur = [], []
     for ln in lines:
-        if len(msg) + len(ln) + 1 > 3900:
+        cur.append(ln)
+        if not ln:
+            blocks.append("\n".join(cur) + "\n")
+            cur = []
+    if cur:
+        blocks.append("\n".join(cur))
+    msg = ""
+    for b in blocks:
+        if msg and len(re.sub(r"<[^>]+>", "", msg + b)) > 3900:   # 텔레그램은 보이는 글자 수 기준
             tg_send(msg)
             time.sleep(1.1)
             msg = ""
-        msg += ln + "\n"
+        msg += b
     if msg.strip():
         tg_send(msg)
 
@@ -241,7 +263,24 @@ daily = (CFG["telegram"].get("daily_smp_summary") and TG_TOKEN and TG_CHAT
 daily = bool(daily or (TG_TOKEN and TG_CHAT and os.environ.get("MANUAL_RUN") == "1"))
 if daily:
     state["smp_sent"] = NOW.strftime("%Y-%m-%d")
-notify(new_items, market, daily)
+recent = []
+if daily and not new_items:   # 새 글이 없으면 최근 소식을 정리해서 브리핑을 채움
+    d3 = (NOW - dt.timedelta(days=3)).strftime("%Y-%m-%d")
+    h24 = (NOW - dt.timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")
+    # 공고·고시: 최근 3일치 전부 / 뉴스: 최근 24시간 핵심 키워드 기사 중 비슷한 제목은 하나만
+    docs_ = [i for i in feed if i["category"] in ("notice", "law") and should_notify(i) and i.get("date", "") >= d3]
+    news_, seen_sh = [], []
+    for i in sorted(feed, key=lambda x: x.get("date", ""), reverse=True):
+        if i["category"] != "news" or not i.get("important") or i.get("date", "") < h24:
+            continue
+        t = "".join(ch for ch in i["title"] if ch.isalnum())
+        sh = {t[k:k + 2] for k in range(len(t) - 1)}
+        if any(len(sh & o) / max(1, len(sh | o)) > 0.3 for o in seen_sh):
+            continue
+        seen_sh.append(sh)
+        news_.append(i)
+    recent = docs_[:10] + news_[:6]
+notify(new_items, market, daily, recent)
 
 # 최신순 정렬, 오래된 건 잘라내되 id는 기억(재알림 방지)
 feed.sort(key=lambda i: (i.get("first_seen", ""), i.get("date", "")), reverse=True)
