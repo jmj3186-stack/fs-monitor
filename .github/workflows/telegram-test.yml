@@ -1,0 +1,19 @@
+name: 텔레그램 테스트
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 테스트 메시지 보내기
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then echo "::error::Secrets에 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 를 넣어주세요"; exit 1; fi
+          curl -sf -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" \
+            --data-urlencode "text=✅ 집단에너지 FS 모니터 텔레그램 연결 성공!" > /dev/null \
+            && echo "전송 성공" || (echo "::error::전송 실패 - 토큰/방 ID 또는 봇 초대 여부 확인"; exit 1)
