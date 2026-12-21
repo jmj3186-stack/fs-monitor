@@ -17,7 +17,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
-TIMEOUT = 20
+TIMEOUT = (8, 25)  # (접속, 응답) 초
 
 DATE_RE = re.compile(r"(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})")
 
@@ -132,6 +132,8 @@ def mcee_boards(energy_keywords):
             soup = BeautifulSoup(get(MCEE + path).text, "html.parser")
         except Exception as e:  # noqa
             print(f"[기후부] {name} 실패: {e}")
+            if isinstance(e, requests.exceptions.ConnectionError):
+                break  # 사이트 접속 자체가 안 되면 나머지 게시판도 건너뜀
             continue
         for row in soup.select("tbody tr"):
             a = row.find("a", href=True)
