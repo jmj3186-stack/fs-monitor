@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>집단에너지 FS 모니터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#4E5968; --muted:#8B95A1; --line:#E5E8EB;
+  --blue:#3182F6; --blue-weak:#E8F3FF; --red:#F04452; --red-weak:#FFEEEF; --green:#03B26C; --green-weak:#E5F8F0;
+  --orange:#FE9800; --orange-weak:#FFF3E0; --purple:#8B5CF6; --purple-weak:#F2EEFE; --gray-weak:#F2F4F6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;letter-spacing:-0.02em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0}
+
+/* 헤더 */
+.top{position:sticky;top:0;z-index:20;background:rgba(242,244,246,.85);backdrop-filter:blur(14px)}
+.top-in{max-width:1360px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo-ic{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:18px}
+.live{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);font-weight:600;background:#fff;padding:6px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(3,178,108,.5);animation:pulse 2s infinite}
+.dot.off{background:var(--muted);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(3,178,108,.45)}70%{box-shadow:0 0 0 8px rgba(3,178,108,0)}100%{box-shadow:0 0 0 0 rgba(3,178,108,0)}}
+.sp{flex:1}
+.btn{height:38px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;background:#fff;color:var(--sub);display:flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{background:#E8EBED}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#1B64DA}
+.btn.on{background:var(--blue-weak);color:var(--blue)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:4px 24px 48px;display:grid;grid-template-columns:1fr 320px;gap:20px}
+.card{background:var(--card);border-radius:24px;padding:24px}
+.h{font-size:15px;font-weight:700;color:var(--sub);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.h small{font-weight:500;color:var(--muted);font-size:12px;margin-left:auto}
+
+/* 시세 */
+.prices{grid-column:1/-1;display:grid;grid-template-columns:minmax(380px,1.35fr) 2fr;gap:20px}
+.smp-big{font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1.1}
+.smp-big span{font-size:17px;font-weight:600;color:var(--muted);margin-left:4px}
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;padding:4px 8px;border-radius:8px}
+.up{color:var(--red);background:var(--red-weak)} .down{color:var(--blue);background:var(--blue-weak)} .flat{color:var(--sub);background:var(--gray-weak)}
+.smp-row{display:flex;align-items:center;gap:10px;margin:6px 0 4px}
+.smp-mm{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--muted)}
+.smp-mm b{color:var(--text);font-size:15px;margin-left:4px}
+.smp-tabs{display:flex;gap:6px;margin-left:auto}
+.smp-tabs button{font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--gray-weak);color:var(--sub)}
+.smp-tabs button.act{background:var(--text);color:#fff}
+#smpChart{width:100%;height:150px;margin-top:14px;display:block}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+.mk{background:var(--gray-weak);border-radius:18px;padding:16px;transition:.15s}
+.mk:hover{background:#EAEDF0}
+.mk-n{font-size:13px;font-weight:600;color:var(--sub);display:flex;justify-content:space-between}
+.mk-n em{font-style:normal;color:var(--muted);font-weight:500;font-size:11px}
+.mk-p{font-size:22px;font-weight:800;margin:6px 0 2px}
+.mk svg{width:100%;height:36px;margin-top:6px;display:block}
+
+/* 피드 */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{height:36px;padding:0 14px;border-radius:999px;background:var(--gray-weak);color:var(--sub);font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.tab .c{font-size:12px;background:#fff;border-radius:999px;padding:1px 7px;color:var(--muted)}
+.tab.act{background:var(--text);color:#fff}
+.tab.act .c{background:rgba(255,255,255,.18);color:#fff}
+.search{display:flex;gap:10px;margin-bottom:8px}
+.search input{flex:1;height:44px;border-radius:12px;border:0;background:var(--gray-weak);padding:0 16px;font-size:15px;font-family:inherit;outline:none}
+.search input:focus{box-shadow:0 0 0 2px var(--blue)}
+.list{display:flex;flex-direction:column}
+.it{display:flex;gap:14px;align-items:flex-start;padding:16px 10px;border-radius:14px;transition:.12s;position:relative}
+.it:hover{background:var(--gray-weak)}
+.it+.it{border-top:1px solid var(--line)}
+.it:hover,.it:hover+.it{border-top-color:transparent}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.ic.notice{background:var(--blue-weak)} .ic.law{background:var(--purple-weak)} .ic.news{background:var(--orange-weak)} .ic.bid{background:var(--gray-weak)}
+.it-b{flex:1;min-width:0}
+.it-t{font-size:16px;font-weight:600;line-height:1.45;word-break:keep-all}
+.it.imp .it-t{font-weight:700}
+.it-m{font-size:13px;color:var(--muted);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.it-m .src{color:var(--sub);font-weight:600}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;vertical-align:2px;margin-right:6px}
+.tag.key{background:var(--red-weak);color:var(--red)}
+.tag.new{background:var(--blue);color:#fff}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.more{margin-top:10px;width:100%;height:44px;border-radius:12px;background:var(--gray-weak);color:var(--sub);font-weight:600;font-size:14px}
+
+/* 사이드 */
+.side{display:flex;flex-direction:column;gap:20px}
+.job{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14px}
+.job+.job{border-top:1px solid var(--line)}
+.job .st{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.job .st.ok{background:var(--green)} .job .st.err{background:var(--red)}
+.job .nm{font-weight:600}
+.job .tm{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
+.job .er{display:block;color:var(--red);font-size:11px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--gray-weak);font-size:14px;font-weight:600;margin-top:12px}
+.tg.ok{background:var(--green-weak);color:#027A4A}
+.links a{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;font-size:14px;font-weight:600;border-radius:10px}
+.links a:hover{background:var(--gray-weak)}
+.links a span{color:var(--muted);font-weight:500}
+.links a+a{border-top:1px solid var(--line)}
+
+.toast{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;gap:10px}
+.toast div{background:var(--text);color:#fff;border-radius:16px;padding:14px 18px;font-size:14px;font-weight:600;max-width:380px;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:in .25s ease}
+@keyframes in{from{transform:translateY(12px);opacity:0}}
+.banner{grid-column:1/-1;background:var(--blue-weak);color:#1B64DA;border-radius:16px;padding:14px 18px;font-size:14px;font-weight:600;display:none;align-items:center;gap:10px}
+.banner button{margin-left:auto}
+
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}.prices{grid-template-columns:1fr}}
+@media(max-width:640px){.top-in{flex-wrap:wrap;padding:12px 16px}.wrap{padding:4px 12px 40px}.card{padding:18px;border-radius:20px}.smp-big{font-size:32px}.btn .lbl{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo"><div class="logo-ic">⚡</div>집단에너지 FS 모니터</div>
+  <div class="live"><i class="dot" id="liveDot"></i><span id="liveTxt">연결 중…</span></div>
+  <div class="sp"></div>
+  <button class="btn" id="btnNotify">🔔 <span class="lbl">브라우저 알림</span></button>
+  <button class="btn" id="btnSound">🔊 <span class="lbl">소리</span></button>
+  <a class="btn" id="btnRepo" target="_blank">⚙️ <span class="lbl">수집 기록</span></a>
+  <button class="btn primary" id="btnRefresh">↻ <span class="lbl">새로고침</span></button>
+</div></header>
+
+<main class="wrap">
+  <div class="banner" id="notifyBanner">🔔 새 공고·고시가 올라오면 바로 알려드릴게요. 브라우저 알림을 켜주세요.
+    <button class="btn primary" onclick="askNotify()">알림 켜기</button></div>
+
+  <section class="prices">
+    <div class="card">
+      <div class="h">⚡ 육지 SMP <span id="smpDay" style="font-weight:500;color:var(--muted)"></span>
+        <div class="smp-tabs"><button class="act" data-v="today">오늘 24h</button><button data-v="week">7일 평균</button></div>
+      </div>
+      <div class="smp-row"><div class="smp-big" id="smpAvg">-<span>원/kWh</span></div><span class="pill flat" id="smpChg">-</span></div>
+      <div class="smp-mm"><div>최고<b id="smpMax">-</b></div><div>최저<b id="smpMin">-</b></div><div>7일 평균<b id="smpWeek">-</b></div></div>
+      <svg id="smpChart"></svg>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px" id="smpUpd"></div>
+    </div>
+    <div class="card">
+      <div class="h">🛢️ 국제 유가 · 가스 · 환율 <small id="mkUpd"></small></div>
+      <div class="mk-grid" id="mkGrid"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="search"><input id="q" placeholder="제목·출처 검색 (예: CHPS, 용량시장, 열요금)"></div>
+    <div class="list" id="list"></div>
+    <button class="more" id="more" style="display:none">더 보기</button>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <div class="h">수집 상태 <small id="nowTxt"></small></div>
+      <div id="jobs"></div>
+      <div class="tg" id="tgState">✈️ 텔레그램 확인 중…</div>
+    </div>
+    <div class="card links">
+      <div class="h">바로가기</div>
+      <a href="https://www.kpx.or.kr/board.es?mid=a11201000000&bid=0042" target="_blank">전력거래소 공지사항 <span>↗</span></a>
+      <a href="https://www.kpx.or.kr/board.es?mid=a11203000000&bid=0209" target="_blank">KPX 시장개선 <span>↗</span></a>
+      <a href="https://www.kpx.or.kr/menu.es?mid=a10403070000" target="_blank">전력수급기본계획 <span>↗</span></a>
+      <a href="https://www.mcee.go.kr/home/web/index.do?menuId=10524" target="_blank">기후에너지환경부 공지·공고 <span>↗</span></a>
+      <a href="https://www.mcee.go.kr/home/web/index.do?menuId=71" target="_blank">기후부 고시·훈령·예규 <span>↗</span></a>
+      <a href="https://opinion.lawmaking.go.kr" target="_blank">국민참여입법센터 <span>↗</span></a>
+      <a href="https://www.law.go.kr" target="_blank">국가법령정보센터 <span>↗</span></a>
+      <a href="https://epsis.kpx.or.kr" target="_blank">EPSIS 전력통계 <span>↗</span></a>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const CAT = {notice:{n:'공고·공지',i:'📢'}, law:{n:'법령·고시',i:'⚖️'}, news:{n:'뉴스',i:'📰'}, bid:{n:'KPX 입찰',i:'📝'}};
+const TABS = [['all','전체'],['imp','⭐ 핵심'],['notice','공고·공지'],['law','법령·고시'],['news','뉴스'],['bid','KPX 입찰']];
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+               set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const getJSON = async p => { const r = await fetch(p+'?t='+Date.now(), {cache:'no-store'}); if (!r.ok) throw new Error(p); return r.json(); };
+let items = [], tab = 'all', shown = 60, smpMode = 'today', market = null;
+let known = null;                                   // 이번 세션에서 본 id
+let lastVisit = store.get('lastVisit', null);       // 직전 방문 시각 → NEW 표시
+let soundOn = store.get('sound', true), unread = 0;
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v,d=2) => v==null ? '-' : Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ── 피드 ── */
+function renderTabs(){
+  const cnt = {all:items.length, imp:items.filter(i=>i.important).length};
+  for (const k of ['notice','law','news','bid']) cnt[k] = items.filter(i=>i.category===k).length;
+  $('#tabs').innerHTML = TABS.map(([k,n]) => `<button class="tab ${k===tab?'act':''}" data-k="${k}">${n}<span class="c">${cnt[k]}</span></button>`).join('');
+}
+function filtered(){
+  const q = $('#q').value.trim().toLowerCase();
+  return items.filter(i => (tab==='all' || (tab==='imp' ? i.important : i.category===tab))
+    && (!q || (i.title+' '+i.source+' '+i.org).toLowerCase().includes(q)));
+}
+function isNew(i){ return lastVisit && i.first_seen > lastVisit; }
+function renderList(){
+  const arr = filtered();
+  $('#list').innerHTML = arr.length ? arr.slice(0,shown).map(i => `
+    <a class="it ${i.important?'imp':''}" href="${esc(i.url)}" target="_blank" rel="noopener">
+      <div class="ic ${i.category}">${CAT[i.category]?.i||'🔔'}</div>
+      <div class="it-b">
+        <div class="it-t">${isNew(i)?'<span class="tag new">NEW</span>':''}${i.important?'<span class="tag key">핵심</span>':''}${esc(i.title)}</div>
+        <div class="it-m"><span class="src">${esc(i.source)}</span>${i.date?'· '+esc(i.date):''}${i.org&&i.category!=='news'?' · '+esc(i.org):''}</div>
+      </div></a>`).join('') : '<div class="empty">아직 수집된 항목이 없어요.<br>첫 수집은 10분 안에 자동으로 실행됩니다.</div>';
+  $('#more').style.display = arr.length > shown ? 'block' : 'none';
+}
+async function loadFeed(){ try{
+  const data = await getJSON('data/feed.json');
+  if (known){
+    const fresh = data.filter(i => !known.has(i.id));
+    if (fresh.length) alertNew(fresh);
+  }
+  known = new Set(data.map(i=>i.id));
+  items = data; renderTabs(); renderList(); }catch(e){ renderList(); }
+}
+
+/* ── 알림 ── */
+function beep(){
+  if (!soundOn) return;
+  try{ const ac = new (window.AudioContext||window.webkitAudioContext)();
+    [[880,0],[1175,.14]].forEach(([f,t])=>{ const o=ac.createOscillator(), g=ac.createGain();
+      o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(.0001,ac.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+t+.02); g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+.3);
+      o.connect(g).connect(ac.destination); o.start(ac.currentTime+t); o.stop(ac.currentTime+t+.32); });
+  }catch(e){}
+}
+function toast(msg){ const d=document.createElement('div'); d.textContent=msg; $('#toast').appendChild(d); setTimeout(()=>d.remove(),6000); }
+function alertNew(fresh){
+  const show = fresh.filter(i => i.category!=='news' || i.important);   // 일반 뉴스는 조용히 목록에만
+  if (!show.length) return;
+  beep();
+  show.slice(0,3).forEach(i => toast(`${CAT[i.category]?.i||'🔔'} ${i.source} · ${i.title}`));
+  if (document.hidden){ unread += show.length; document.title = `(${unread}) 집단에너지 FS 모니터`; }
+  if ('Notification' in window && Notification.permission === 'granted'){
+    show.slice(0,5).forEach(i => { const n = new Notification(`${CAT[i.category]?.n||'새 소식'} · ${i.source}`, {body:i.title, tag:i.id});
+      n.onclick = () => { window.open(i.url,'_blank'); n.close(); }; });
+  }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden){ unread=0; document.title='집단에너지 FS 모니터'; } });
+function askNotify(){
+  if (!('Notification' in window)) return toast('이 브라우저는 알림을 지원하지 않아요');
+  Notification.requestPermission().then(updNotifyBtn);
+}
+function updNotifyBtn(){
+  const p = ('Notification' in window) ? Notification.permission : 'denied';
+  $('#btnNotify').classList.toggle('on', p==='granted');
+  $('#notifyBanner').style.display = p==='default' ? 'flex' : 'none';
+}
+$('#btnNotify').onclick = askNotify;
+function updSound(){ $('#btnSound').classList.toggle('on', soundOn); $('#btnSound').firstChild.textContent = soundOn?'🔊 ':'🔇 '; }
+$('#btnSound').onclick = () => { soundOn=!soundOn; store.set('sound',soundOn); updSound(); if (soundOn) beep(); };
+
+/* ── 시세 ── */
+function spark(vals, color, w=200, h=36){
+  if (!vals || vals.length<2) return '';
+  const mn=Math.min(...vals), mx=Math.max(...vals), r=(mx-mn)||1;
+  const pts = vals.map((v,i)=>[i/(vals.length-1)*w, h-3-(v-mn)/r*(h-6)]);
+  const d = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d} L${w} ${h} L0 ${h}Z" fill="${color}" opacity=".1"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+function chg(p, suffix='%'){ const c = p>0?'up':p<0?'down':'flat'; return `<span class="pill ${c}">${p>0?'▲':p<0?'▼':''} ${Math.abs(p).toFixed(2)}${suffix}</span>`; }
+function renderSMP(){
+  const s = market?.smp||[]; if (!s.length){ $('#smpUpd').textContent='SMP 수집 대기 중…'; return; }
+  const t = s[s.length-1], y = s[s.length-2];
+  $('#smpDay').textContent = t.day;
+  $('#smpAvg').innerHTML = fmt(t.avg)+'<span>원/kWh</span>';
+  $('#smpChg').outerHTML = y ? chg((t.avg-y.avg)/y.avg*100).replace('class="pill','id="smpChg" class="pill') : '<span id="smpChg"></span>';
+  $('#smpMax').textContent = fmt(t.max); $('#smpMin').textContent = fmt(t.min);
+  $('#smpWeek').textContent = fmt(s.reduce((a,b)=>a+b.avg,0)/s.length);
+  $('#smpUpd').textContent = `출처: 전력거래소 · ${market.smp_updated||''} 업데이트`;
+  // 차트
+  const svg = $('#smpChart'), W = svg.clientWidth||600, H = 150, pad = {l:34,r:8,t:10,b:22};
+  const vals = smpMode==='today' ? t.hourly : s.map(d=>d.avg);
+  const labels = smpMode==='today' ? vals.map((_,i)=>i+1+'시') : s.map(d=>d.day.replace(/\(.\)/,''));
+  const mn = Math.floor(Math.min(...vals)/10)*10, mx = Math.ceil(Math.max(...vals)/10)*10, r=(mx-mn)||1;
+  const bw = (W-pad.l-pad.r)/vals.length;
+  let g = '';
+  [mn,(mn+mx)/2,mx].forEach(v=>{ const yy = pad.t+(1-(v-mn)/r)*(H-pad.t-pad.b);
+    g += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="#E5E8EB"/><text x="${pad.l-6}" y="${yy+4}" font-size="11" fill="#8B95A1" text-anchor="end">${Math.round(v)}</text>`; });
+  const maxV = Math.max(...vals);
+  vals.forEach((v,i)=>{ const x = pad.l+i*bw+bw*.18, hh = Math.max(2,(v-mn)/r*(H-pad.t-pad.b)), yy = H-pad.b-hh;
+    const col = v===maxV ? '#F04452' : '#3182F6';
+    g += `<rect x="${x}" y="${yy}" width="${bw*.64}" height="${hh}" rx="${Math.min(4,bw*.25)}" fill="${col}" opacity="${v===maxV?1:.85}"><title>${labels[i]} ${fmt(v)}원/kWh</title></rect>`;
+    const step = smpMode==='today' ? 3 : 1;
+    if (i % step === (smpMode==='today'?2:0)) g += `<text x="${x+bw*.32}" y="${H-6}" font-size="11" fill="#8B95A1" text-anchor="middle">${labels[i]}</text>`; });
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+document.querySelectorAll('.smp-tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.smp-tabs button').forEach(x=>x.classList.remove('act')); b.classList.add('act'); smpMode=b.dataset.v; renderSMP(); });
+function renderMarket(){
+  const m = market?.markets||[];
+  $('#mkUpd').textContent = market?.market_updated ? market.market_updated+' 기준 · 10분 갱신' : '';
+  $('#mkGrid').innerHTML = m.length ? m.map(x => `
+    <a class="mk" href="https://finance.yahoo.com/quote/${encodeURIComponent(x.symbol)}" target="_blank">
+      <div class="mk-n">${esc(x.name)}<em>${esc(x.unit)}</em></div>
+      <div class="mk-p">${fmt(x.price, x.price>1000?1:2)}</div>${chg(x.change_pct)}
+      ${spark(x.spark, x.change_pct>=0?'#F04452':'#3182F6')}
+    </a>`).join('') : '<div class="empty" style="grid-column:1/-1;padding:30px">시세 수집 대기 중…</div>';
+}
+async function loadMarket(){ try{ market = await getJSON('data/market.json'); }catch(e){ market={}; } renderSMP(); renderMarket(); }
+
+/* ── 상태 ── */
+async function loadStatus(){
+  try{
+    const s = await getJSON('data/status.json');
+    const age = (Date.now() - new Date(s.updated.replace(' ','T')+'+09:00')) / 60000;
+    const stale = age > 35;
+    $('#liveDot').classList.toggle('off', stale);
+    $('#liveTxt').textContent = stale ? `마지막 수집 ${Math.round(age)}분 전 (지연)` : `${s.updated.slice(11,16)} 수집 · 10분마다 자동`;
+    $('#nowTxt').textContent = '마지막 ' + s.updated.slice(5,16);
+    $('#jobs').innerHTML = s.jobs.map(j => `<div class="job"><i class="st ${j.ok===true?'ok':j.ok===false?'err':''}"></i>
+      <span class="nm">${j.label}</span><span class="tm">${j.count!=null?j.count+'건':''}${j.error?`<span class="er" title="${esc(j.error)}">${esc(j.error)}</span>`:''}</span></div>`).join('')
+      + (s.law_api ? '' : '<div class="job"><i class="st"></i><span class="nm">국가법령정보</span><span class="tm">선택 · LAW_OC 미설정</span></div>');
+    const tg = $('#tgState'); tg.classList.toggle('ok', s.telegram);
+    tg.innerHTML = s.telegram ? '✈️ 텔레그램 알림 연결됨' : '✈️ 텔레그램 미설정 — 저장소 Settings › Secrets 에 토큰을 넣어주세요';
+  }catch(e){ $('#liveDot').classList.add('off'); $('#liveTxt').textContent='첫 수집 대기 중'; }
+}
+
+/* ── 버튼 ── */
+$('#btnRefresh').onclick = () => { loadFeed(); loadMarket(); loadStatus(); toast('↻ 최신 데이터를 불러왔어요'); };
+(() => { const m = location.hostname.match(/^([^.]+)\.github\.io$/); const repo = location.pathname.split('/')[1];
+  $('#btnRepo').href = m ? `https://github.com/${m[1]}/${repo}/actions` : 'https://github.com'; })();
+$('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (!b) return; tab=b.dataset.k; shown=60; renderTabs(); renderList(); };
+$('#q').oninput = () => { shown=60; renderList(); };
+$('#more').onclick = () => { shown+=60; renderList(); };
+window.addEventListener('resize', () => renderSMP());
+window.addEventListener('beforeunload', () => store.set('lastVisit', new Date(Date.now()+9*3600e3).toISOString().replace('T',' ').slice(0,19)));
+
+updNotifyBtn(); updSound();
+loadFeed(); loadMarket(); loadStatus();
+setInterval(loadFeed, 60000); setInterval(loadMarket, 120000); setInterval(loadStatus, 60000);
+</script>
+</body>
+</html>
