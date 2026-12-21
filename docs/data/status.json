@@ -1,0 +1,47 @@
+{
+ "updated": "2026-12-21 14:21:10",
+ "jobs": [
+  {
+   "key": "kpx",
+   "label": "전력거래소",
+   "ok": true,
+   "count": 46,
+   "secs": 4.8,
+   "error": ""
+  },
+  {
+   "key": "mcee",
+   "label": "기후에너지환경부",
+   "ok": true,
+   "count": 18,
+   "secs": 3.7,
+   "error": ""
+  },
+  {
+   "key": "news",
+   "label": "뉴스",
+   "ok": true,
+   "count": 154,
+   "secs": 2.2,
+   "error": ""
+  },
+  {
+   "key": "market",
+   "label": "국제 유가·가스",
+   "ok": true,
+   "count": 5,
+   "secs": 0.2,
+   "error": ""
+  },
+  {
+   "key": "smp",
+   "label": "SMP",
+   "ok": true,
+   "count": 7,
+   "secs": 1.2,
+   "error": ""
+  }
+ ],
+ "telegram": false,
+ "law_api": false
+}
