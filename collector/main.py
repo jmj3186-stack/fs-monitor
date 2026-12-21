@@ -44,6 +44,7 @@ def save(name, obj):
 
 state = load("state.json", {"seeded": {}, "smp_sent": ""})
 feed = load("feed.json", [])
+feed = [i for i in feed if "작성일 " not in i.get("title", "")]  # 예전 형식 제목 정리
 seen = {i["id"] for i in feed} | set(state.get("old_ids", []))
 
 
