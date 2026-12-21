@@ -28,6 +28,8 @@ TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 LAW_OC = os.environ.get("LAW_OC", "").strip()
 MAX_FEED = 600
+_owner, _, _repo = os.environ.get("GITHUB_REPOSITORY", "jmj3186-stack/fs-monitor").partition("/")
+DASHBOARD = f"https://{_owner}.github.io/{_repo}/"
 
 
 def load(name, default):
@@ -99,26 +101,69 @@ def should_notify(it):
 CAT_ORDER = ["notice", "law", "bid", "news"]
 
 
-def notify(items, extra=None):
-    """이번 수집에서 새로 나온 글을 텔레그램 메시지 한 통으로 모아서 보낸다."""
+def arrow(p):
+    return f"▲{p:.1f}%" if p > 0 else (f"▼{abs(p):.1f}%" if p < 0 else "보합")
+
+
+def market_lines(market):
+    """SMP·유가 요약 블록."""
+    out = []
+    smp = market.get("smp") or []
+    if smp:
+        d = smp[-1]
+        p = smp[-2] if len(smp) > 1 else None
+        diff = f" (전일 {d['avg'] - p['avg']:+.2f})" if p else ""
+        out += ["", f"⚡ <b>SMP</b> (전력거래소 · {esc(d['day'])} 기준)",
+                f"육지 평균 <b>{d['avg']:.2f}</b>원/kWh{diff} · 최고 {d['max']:.2f} · 최저 {d['min']:.2f}"]
+    mk = {x["name"]: x for x in market.get("markets") or []}
+    if mk:
+        out += ["", f"🛢 <b>국제유가·가스 선물</b> (Yahoo Finance · {esc((market.get('market_updated') or '')[:10])} 기준)"]
+        oil = [f"{n} ${mk[n]['price']:.2f}/bbl ({arrow(mk[n]['change_pct'])})" for n in ("Brent", "WTI") if n in mk]
+        if oil:
+            out.append(" · ".join(oil))
+        etc = []
+        if "Henry Hub" in mk:
+            etc.append(f"Henry Hub ${mk['Henry Hub']['price']:.2f}/MMBtu")
+        if "TTF 가스" in mk:
+            etc.append(f"TTF €{mk['TTF 가스']['price']:.2f}/MWh")
+        if "원/달러" in mk:
+            etc.append(f"원/달러 {mk['원/달러']['price']:,.1f}")
+        if etc:
+            out.append(" · ".join(etc))
+    return out
+
+
+def link_text(it):
+    if it["category"] == "news":
+        return f"{esc(it['source'])} 기사 보기"
+    return esc(it["url"])
+
+
+def notify(items, market, daily=False):
+    """새 글 + SMP·유가를 브리핑 형식의 텔레그램 메시지 한 통으로 보낸다."""
     items = [i for i in items if should_notify(i)]
-    if not items and not extra:
+    if not items and not daily:
         return
-    head = f"🔔 <b>집단에너지 FS 업데이트</b> · {NOW.strftime('%m/%d %H:%M')}"
-    if items:
-        head += f" · 새 글 {len(items)}건"
-    lines = [head]
-    if extra:
-        lines += ["", *extra]
+    tag = "아침 브리핑" if daily and not items else "새 글 알림"
+    lines = [f"🔔 <b>[{tag}] 집단에너지 FS 에너지 브리핑</b>",
+             f"조회 시각: {NOW.strftime('%Y.%m.%d %H:%M')} KST"]
+    lines += market_lines(market)
+    if not items:
+        lines += ["", "새로 올라온 공고·고시는 없습니다."]
     for cat in CAT_ORDER:
         group = [i for i in items if i["category"] == cat]
         if not group:
             continue
         group.sort(key=lambda i: -int(i.get("important", 0)))
-        lines += ["", f"<b>{CAT_LABEL[cat]} ({len(group)})</b>"]
+        lines += ([""] if lines[-1] else []) + [f"{CAT_LABEL[cat]} ({len(group)})"]
         for it in group:
             star = "⭐ " if it.get("important") else ""
-            lines.append(f"• {star}<a href=\"{esc(it['url'])}\">{esc(it['title'])}</a> <i>· {esc(it['source'])}</i>")
+            meta = " · ".join(x for x in [esc(it.get("source", "")),
+                                         esc(it.get("org", "")) if it["category"] != "news" else "",
+                                         esc(it.get("date", ""))] if x)
+            lines += [f"{star}<b>{esc(it['title'])}</b>", meta,
+                      f"출처: <a href=\"{esc(it['url'])}\">{link_text(it)}</a>", ""]
+    lines += ([""] if lines[-1] else []) + [f"📊 <a href=\"{DASHBOARD}\">대시보드에서 전체 보기</a>"]
     # 텔레그램 한 통 최대 4096자 → 넘칠 때만 나눠 보냄
     msg = ""
     for ln in lines:
@@ -188,19 +233,15 @@ if m:
 smp = run("smp", "SMP", C.kpx_smp)
 if smp:
     market["smp"], market["smp_updated"] = smp, NOW.strftime("%Y-%m-%d %H:%M")
-    if CFG["telegram"].get("daily_smp_summary") and TG_TOKEN and TG_CHAT and NOW.hour >= 7 and state.get("smp_sent") != NOW.strftime("%Y-%m-%d"):
-        d = smp[-1]
-        p = smp[-2] if len(smp) > 1 else None
-        diff = f" (전일 {d['avg'] - p['avg']:+.2f})" if p else ""
-        smp_line = [f"⚡ <b>오늘의 육지 SMP</b> {esc(d['day'])}: 평균 <b>{d['avg']:.2f}</b>원/kWh{diff} "
-                    f"(최고 {d['max']:.2f} · 최저 {d['min']:.2f})"]
-        state["smp_sent"] = NOW.strftime("%Y-%m-%d")
-    else:
-        smp_line = None
-else:
-    smp_line = None
 
-notify(new_items, smp_line)
+# 하루 한 번(오전 7시 이후 첫 수집) 새 글이 없어도 SMP·유가 브리핑 발송
+# Actions 탭에서 직접 'Run workflow' 하면 바로 브리핑을 받아볼 수 있음
+daily = (CFG["telegram"].get("daily_smp_summary") and TG_TOKEN and TG_CHAT
+         and NOW.hour >= 7 and state.get("smp_sent") != NOW.strftime("%Y-%m-%d"))
+daily = bool(daily or (TG_TOKEN and TG_CHAT and os.environ.get("MANUAL_RUN") == "1"))
+if daily:
+    state["smp_sent"] = NOW.strftime("%Y-%m-%d")
+notify(new_items, market, daily)
 
 # 최신순 정렬, 오래된 건 잘라내되 id는 기억(재알림 방지)
 feed.sort(key=lambda i: (i.get("first_seen", ""), i.get("date", "")), reverse=True)
