@@ -1,0 +1,30 @@
+name: 방 ID 찾기
+
+on:
+  workflow_dispatch:
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 봇이 들어간 방 목록 조회
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          curl -s "https://api.telegram.org/bot${TOKEN}/getUpdates" > u.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("u.json"))
+          if not d.get("ok"):
+              print("조회 실패:", d.get("description"))
+          chats = {}
+          for u in d.get("result", []):
+              for k in ("message", "my_chat_member", "channel_post", "edited_message"):
+                  if k in u:
+                      c = u[k]["chat"]
+                      chats[c["id"]] = c
+          if not chats:
+              print("방을 찾지 못했습니다. 봇을 방에 초대하고 방에 메시지를 하나 보낸 뒤 다시 실행하세요.")
+          for c in chats.values():
+              print(f"방 ID: {c['id']}  |  이름: {c.get('title') or c.get('first_name')}  |  종류: {c['type']}")
+          PY
