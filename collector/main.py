@@ -1,0 +1,197 @@
+"""GitHub Actions에서 10분마다 실행되는 수집 스크립트.
+
+1) 각 사이트 수집 → 2) 새 글 판별 → 3) 텔레그램 발송 → 4) docs/data/*.json 저장
+   (docs 폴더는 GitHub Pages 대시보드로 공개됨)
+"""
+import os
+import sys
+import json
+import time
+import hashlib
+import datetime as dt
+from pathlib import Path
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).parent))
+import collectors as C  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "docs" / "data"
+DATA.mkdir(parents=True, exist_ok=True)
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+KST = dt.timezone(dt.timedelta(hours=9))
+NOW = dt.datetime.now(KST)
+TS = NOW.strftime("%Y-%m-%d %H:%M:%S")
+
+TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+LAW_OC = os.environ.get("LAW_OC", "").strip()
+MAX_FEED = 600
+
+
+def load(name, default):
+    p = DATA / name
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa
+        return default
+
+
+def save(name, obj):
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+state = load("state.json", {"seeded": {}, "smp_sent": ""})
+feed = load("feed.json", [])
+seen = {i["id"] for i in feed} | set(state.get("old_ids", []))
+
+
+# ───────────── 공통 ─────────────
+def is_important(title):
+    t = (title or "").replace(" ", "").lower()
+    return any(k.replace(" ", "").lower() in t for k in CFG["alert_keywords"])
+
+
+def item_id(it):
+    key = ("news|" + it["title"]) if it["category"] == "news" else (it["source"] + "|" + it["url"] + "|" + it["title"])
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+
+
+def esc(s):
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def tg_send(text):
+    if not (TG_TOKEN and TG_CHAT):
+        return False
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage", json={
+            "chat_id": TG_CHAT, "text": text, "parse_mode": "HTML",
+            "disable_web_page_preview": True}, timeout=15)
+        if not r.ok:
+            print("[텔레그램] 실패:", r.text[:200])
+        return r.ok
+    except Exception as e:  # noqa
+        print("[텔레그램] 오류:", e)
+        return False
+
+
+CAT_LABEL = {"notice": "📢 공고·공지", "law": "⚖️ 법령·고시", "news": "📰 뉴스", "bid": "📝 KPX 입찰"}
+
+
+def should_notify(it):
+    t = CFG["telegram"]
+    cat = it["category"]
+    if cat == "notice":
+        return t.get("notify_notices", True)
+    if cat == "law":
+        return t.get("notify_laws", True)
+    if cat == "bid":
+        return t.get("notify_kpx_bids", False)
+    if cat == "news":
+        mode = t.get("notify_news", "alert_keywords_only")
+        return mode == "all" or (mode == "alert_keywords_only" and it.get("important"))
+    return False
+
+
+def notify(items):
+    items = [i for i in items if should_notify(i)]
+    if not items:
+        return
+    if len(items) > 8:
+        lines = [f"🔔 <b>새 업데이트 {len(items)}건</b>"]
+        for it in items[:15]:
+            star = "⭐ " if it.get("important") else ""
+            lines.append(f"• {star}[{esc(it['source'])}] <a href=\"{esc(it['url'])}\">{esc(it['title'])}</a>")
+        if len(items) > 15:
+            lines.append(f"…외 {len(items) - 15}건은 대시보드에서 확인")
+        tg_send("\n".join(lines))
+        return
+    for it in items:
+        star = "⭐ 핵심 · " if it.get("important") else ""
+        tail = f" · {esc(it['org'])}" if it.get("org") and it["category"] != "news" else ""
+        tg_send(f"{CAT_LABEL.get(it['category'], '🔔')} | {star}<b>{esc(it['source'])}</b>\n"
+                f"{esc(it['title'])}\n<i>{esc(it.get('date', ''))}{tail}</i>\n"
+                f"<a href=\"{esc(it['url'])}\">원문 보기 →</a>")
+        time.sleep(1.1)
+
+
+# ───────────── 실행 ─────────────
+status = {"updated": TS, "jobs": [], "telegram": bool(TG_TOKEN and TG_CHAT), "law_api": bool(LAW_OC)}
+
+
+def run(key, label, fn):
+    t0 = time.time()
+    try:
+        res = fn()
+        n = len(res) if isinstance(res, list) else None
+        ok = bool(res) or key == "law"
+        status["jobs"].append({"key": key, "label": label, "ok": ok, "count": n,
+                               "secs": round(time.time() - t0, 1),
+                               "error": "" if ok else "가져온 항목 0건 (사이트 접속 차단 가능성)"})
+        return res
+    except Exception as e:  # noqa
+        print(f"[{label}] 오류: {e}")
+        status["jobs"].append({"key": key, "label": label, "ok": False, "error": str(e)[:160],
+                               "secs": round(time.time() - t0, 1)})
+        return None
+
+
+new_items = []
+
+
+def ingest(collector, items):
+    if items is None:
+        return
+    first = not state["seeded"].get(collector)
+    for it in items:
+        if not it.get("title"):
+            continue
+        it["id"] = item_id(it)
+        if it["id"] in seen:
+            continue
+        seen.add(it["id"])
+        it["important"] = 1 if is_important(it["title"]) else 0
+        it["first_seen"] = TS
+        feed.append(it)
+        if not first:
+            new_items.append(it)
+    if items:
+        state["seeded"][collector] = True
+
+
+ingest("kpx", run("kpx", "전력거래소", C.kpx_boards))
+ingest("mcee", run("mcee", "기후에너지환경부", lambda: C.mcee_boards(CFG["energy_keywords"])))
+ingest("news", run("news", "뉴스", lambda: C.google_news(CFG["news_queries"])))
+if LAW_OC and (NOW.minute < 10 or not state["seeded"].get("law")):   # 법령은 1시간에 한 번
+    ingest("law", run("law", "국가법령정보", lambda: C.law_search(LAW_OC, CFG["law_queries"])))
+
+market = load("market.json", {})
+m = run("market", "국제 유가·가스", C.market_prices)
+if m:
+    market["markets"], market["market_updated"] = m, NOW.strftime("%Y-%m-%d %H:%M")
+smp = run("smp", "SMP", C.kpx_smp)
+if smp:
+    market["smp"], market["smp_updated"] = smp, NOW.strftime("%Y-%m-%d %H:%M")
+    if CFG["telegram"].get("daily_smp_summary") and NOW.hour >= 7 and state.get("smp_sent") != NOW.strftime("%Y-%m-%d"):
+        d = smp[-1]
+        p = smp[-2] if len(smp) > 1 else None
+        diff = f" (전일 {d['avg'] - p['avg']:+.2f})" if p else ""
+        if tg_send(f"⚡ <b>오늘의 육지 SMP</b> {esc(d['day'])}\n평균 <b>{d['avg']:.2f}</b>원/kWh{diff}\n"
+                   f"최고 {d['max']:.2f} · 최저 {d['min']:.2f}"):
+            state["smp_sent"] = NOW.strftime("%Y-%m-%d")
+
+notify(new_items)
+
+# 최신순 정렬, 오래된 건 잘라내되 id는 기억(재알림 방지)
+feed.sort(key=lambda i: (i.get("first_seen", ""), i.get("date", "")), reverse=True)
+if len(feed) > MAX_FEED:
+    state["old_ids"] = list(dict.fromkeys(state.get("old_ids", []) + [i["id"] for i in feed[MAX_FEED:]]))[-5000:]
+    del feed[MAX_FEED:]
+
+save("feed.json", feed)
+save("market.json", market)
+save("status.json", status)
+save("state.json", state)
+print(f"완료: 새 항목 {len(new_items)}건, 전체 {len(feed)}건")
