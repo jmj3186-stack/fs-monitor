@@ -1,5 +1,115 @@
 [
  {
+  "source": "핀포인트뉴스",
+  "category": "news",
+  "title": "이세걸 지역난방공사 상임감사위원, ‘지속가능발전인상’ 수상",
+  "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qcy0zbVhneVRoVm54THg1X2wzTTdlMHJnY2M3Z211cWZmUjlTRVZfRlB2Q2ZOMjlUVGl4clRTcHJvX2RHRmltc3ZBQzFvYlNhb3ZiRkpRc1AyZDNhVzFwWEZhZ3NYMHd4aXhvaS1RN01hREXSAXdBVV95cUxPQUNNWjdNMUhJVXp6bHh5MlRYWmZaNkExWFBUWmVueUw3bTlpMGgza1NSQ1NUVS1IUktuTWRCRG5UVkh0dWg1YndvT2E3QUM1Z085LTdmYWd1YnpLcUxXdTNlU0lSYkI3U2pCZ2cteEtfcDVnMjNkSQ?oc=5",
+  "date": "2026-12-21 14:26",
+  "org": "지역난방",
+  "id": "7a84d859291e0f81",
+  "important": 1,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "한스경제",
+  "category": "news",
+  "title": "이세걸 지역난방공사 상임감사위원, 지속가능발전인상 수상",
+  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1mN0k5czhlYlpqbC1vZnpkamx2S1NHbEdKdGUyT2NXcFR5NDZfOURmTk1rZkt3SEZ1TFphRzJ5LVlJWnZ0aW9QenZBd19QX1hxMWw0NVBvUFNCb0tnRmEyd2tyUHZUWDNuajNz0gFvQVVfeXFMTUtlZmx4NWxUQ1Y2UTg2aVFUOE95VjhaOVBNQnZDV1A4SHpDblA0aW9iQmxXSjVOYm5mS2VLTWhFdWUwdWgxWUUtcTQ2dUJHSG9pTHoyUTBQRll1MmNZcm5sdERjOUUtaEFLYVcxWlpR?oc=5",
+  "date": "2026-12-21 13:32",
+  "org": "지역난방",
+  "id": "375a94c69dbc9aee",
+  "important": 1,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "발전산업신문",
+  "category": "news",
+  "title": "전력거래소, ‘제21회 전력시장 워크숍’ 개최",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5aN1lfTkp4N2VWRHJkOFBXU2VHSjU3R252TVFOT3RfX2NoTFdvQlJhazJWdkJ4T0w2QzB0cy0zNlRzVlFNY01sSFZuQzZlVVJXSk1KQ3A4TGtHbUk3SlhRc29UUjQyTHhM?oc=5",
+  "date": "2026-12-21 12:10",
+  "org": "전력거래소 공고",
+  "id": "4ca8d3d1d8be48b2",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "Siemens",
+  "category": "news",
+  "title": "사이버 보안이 경쟁 차별화 요소가 됐어요",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxON3JhSmNienlFenFLTEhjY0o0ay15WjhuZTdBQzFGd0xIdm1oNGN3YnZSM1pMeXVXRHNSdGFpVm1Ta3RsOXNfZlBYWXdGbHQyM0pwanE3ZlRRMUlGV2FaQXA5TG9HSmhYdDdRZFBlNmxrRW5HYTRDNy1xU1pYdVlUbG4yR3lhN1Jsd1ZoVXBSNEs4NTBoZW5KOURMajhTVkRoVFN3UjJn?oc=5",
+  "date": "2026-12-21 07:52",
+  "org": "지역난방",
+  "id": "32aced3100d2f6cd",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "KPX 보도자료",
+  "category": "notice",
+  "title": "[보도자료] 전력거래소, 12월 4주 주간 전력수급 실적 및 전망 발표",
+  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=299&nPage=1&vlist_no_npage=0&keyField=&orderby=",
+  "date": "2026-12-21",
+  "org": "전력거래소",
+  "id": "f08a5b27af06bc54",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "KPX 보도자료",
+  "category": "notice",
+  "title": "[보도자료] 전력거래소, 제21회 전력시장 워크숍 성료",
+  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=298&nPage=1&vlist_no_npage=0&keyField=&orderby=",
+  "date": "2026-12-21",
+  "org": "전력거래소",
+  "id": "45a48f04e075979b",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "KPX 보도자료",
+  "category": "notice",
+  "title": "[보도자료] 전력거래소, 농어촌 취약계층에 겨울나기 생활키트 전달",
+  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=297&nPage=1&vlist_no_npage=0&keyField=&orderby=",
+  "date": "2026-12-18",
+  "org": "전력거래소",
+  "id": "3da97b95be9c1f09",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "KPX 보도자료",
+  "category": "notice",
+  "title": "[보도자료] 전력거래소, 3년 연속 지역사회공헌 인정기관으로 지정",
+  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=291&nPage=1&vlist_no_npage=0&keyField=&orderby=",
+  "date": "2026-12-17",
+  "org": "전력거래소",
+  "id": "8bcb562b8152b046",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "KPX 보도자료",
+  "category": "notice",
+  "title": "[보도자료] 전력거래소, AI로 재생에너지 100GW 시대를 대비한다",
+  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=290&nPage=1&vlist_no_npage=0&keyField=&orderby=",
+  "date": "2026-12-17",
+  "org": "전력거래소",
+  "id": "e02969c915cdaffa",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
+  "source": "KPX 보도자료",
+  "category": "notice",
+  "title": "[보도자료] 전력거래소, 12월 3주 주간 수급실적 및 전망 발표",
+  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=289&nPage=1&vlist_no_npage=0&keyField=&orderby=",
+  "date": "2026-12-14",
+  "org": "전력거래소",
+  "id": "2767c13fb66ba026",
+  "important": 0,
+  "first_seen": "2026-12-21 14:38:02"
+ },
+ {
   "source": "에너지코리아뉴스",
   "category": "news",
   "title": "전력거래소, 12월 4주 전력수요 80.9~82.9GW 전망… 예비력 20GW대 유지",
@@ -789,28 +899,6 @@
   "org": "선도시장팀",
   "id": "7077c8e88f0f4258",
   "important": 1,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "KPX 보도자료",
-  "category": "notice",
-  "title": "[보도자료] 전력거래소, 12월 4주 주간 전력수급 실적 및 전망 발표 작성일 2026/12/21 조회수 23",
-  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=299&nPage=1&vlist_no_npage=0&keyField=&orderby=",
-  "date": "2026-12-21",
-  "org": "전력거래소",
-  "id": "c3295823ed0f7727",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "KPX 보도자료",
-  "category": "notice",
-  "title": "[보도자료] 전력거래소, 제21회 전력시장 워크숍 성료 작성일 2026/12/21 조회수 51",
-  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=298&nPage=1&vlist_no_npage=0&keyField=&orderby=",
-  "date": "2026-12-21",
-  "org": "전력거래소",
-  "id": "a598b415d822265f",
-  "important": 0,
   "first_seen": "2026-12-21 14:21:10"
  },
  {
@@ -1639,17 +1727,6 @@
   "first_seen": "2026-12-21 14:21:10"
  },
  {
-  "source": "KPX 보도자료",
-  "category": "notice",
-  "title": "[보도자료] 전력거래소, 농어촌 취약계층에 겨울나기 생활키트 전달 작성일 2026/12/18 조회수 215",
-  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=297&nPage=1&vlist_no_npage=0&keyField=&orderby=",
-  "date": "2026-12-18",
-  "org": "전력거래소",
-  "id": "4b953dec570a19c0",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
   "source": "KPX 입찰공고",
   "category": "bid",
   "title": "[E112600141] 특수일 산업체 조업률 조사용역",
@@ -1668,28 +1745,6 @@
   "date": "2026-12-18",
   "org": "열산업혁신과",
   "id": "326a4ab17f1a15cb",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "KPX 보도자료",
-  "category": "notice",
-  "title": "[보도자료] 전력거래소, 3년 연속 지역사회공헌 인정기관으로 지정 작성일 2026/12/17 조회수 245",
-  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=291&nPage=1&vlist_no_npage=0&keyField=&orderby=",
-  "date": "2026-12-17",
-  "org": "전력거래소",
-  "id": "581b087015a7946d",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "KPX 보도자료",
-  "category": "notice",
-  "title": "[보도자료] 전력거래소, AI로 재생에너지 100GW 시대를 대비한다 작성일 2026/12/17 조회수 1017",
-  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=290&nPage=1&vlist_no_npage=0&keyField=&orderby=",
-  "date": "2026-12-17",
-  "org": "전력거래소",
-  "id": "db160f358b8de0eb",
   "important": 0,
   "first_seen": "2026-12-21 14:21:10"
  },
@@ -1734,17 +1789,6 @@
   "date": "2026-12-16",
   "org": "기후에너지환경부",
   "id": "69d113a00bb7853c",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "KPX 보도자료",
-  "category": "notice",
-  "title": "[보도자료] 전력거래소, 12월 3주 주간 수급실적 및 전망 발표 작성일 2026/12/14 조회수 948",
-  "url": "https://www.kpx.or.kr/gallery.es?mid=a11205000000&bid=0022&b_list=6&act=view&list_no=289&nPage=1&vlist_no_npage=0&keyField=&orderby=",
-  "date": "2026-12-14",
-  "org": "전력거래소",
-  "id": "4da9f6c89d8304c3",
   "important": 0,
   "first_seen": "2026-12-21 14:21:10"
  },
