@@ -69,6 +69,7 @@ def kpx_boards():
                 continue
             title = clean(a.get_text(" "))
             title = re.sub(r"^새글\s*", "", title)
+            title = re.sub(r"\s*작성일\s*\d{4}[/.-]\d{1,2}[/.-]\d{1,2}.*$", "", title)
             date_td = row.find(attrs={"aria-label": "등록일"})
             date = norm_date(date_td.get_text() if date_td else row.get_text(" "))
             writer = row.find(attrs={"aria-label": "작성자"})
@@ -138,7 +139,8 @@ def mcee_boards(energy_keywords):
                 continue
             title = clean(a.get("title") or a.get_text(" "))
             title = re.sub(r"\s*새창으로 연결$", "", title)
-            if not any(k.lower() in title.lower() for k in energy_keywords):
+            test = title.replace("기후에너지환경부", "").lower()
+            if not any(k.lower() in test for k in energy_keywords):
                 continue  # 환경 분야 글은 제외, 에너지 관련만
             tds = [clean(td.get_text(" ")) for td in row.find_all("td")]
             org = ""
