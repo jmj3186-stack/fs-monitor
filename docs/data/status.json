@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 14:38:02",
+ "updated": "2026-12-21 14:48:48",
  "jobs": [
   {
    "key": "kpx",
@@ -12,17 +12,17 @@
   {
    "key": "mcee",
    "label": "기후에너지환경부",
-   "ok": false,
-   "count": 0,
-   "secs": 80.4,
-   "error": "가져온 항목 0건 (사이트 접속 차단 가능성)"
+   "ok": true,
+   "count": 12,
+   "secs": 3.8,
+   "error": ""
   },
   {
    "key": "news",
    "label": "뉴스",
    "ok": true,
    "count": 155,
-   "secs": 2.1,
+   "secs": 2.2,
    "error": ""
   },
   {
@@ -30,7 +30,7 @@
    "label": "국제 유가·가스",
    "ok": true,
    "count": 5,
-   "secs": 0.2,
+   "secs": 0.3,
    "error": ""
   },
   {
@@ -38,7 +38,7 @@
    "label": "SMP",
    "ok": true,
    "count": 7,
-   "secs": 1.4,
+   "secs": 1.2,
    "error": ""
   }
  ],

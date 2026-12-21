@@ -1,5 +1,71 @@
 [
  {
+  "source": "울산종합일보",
+  "category": "news",
+  "title": "울산시, 분산에너지 특구 확대 전략 모색",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1zWkpCTzg2UnVjeHp0MVRvdzRleW5POUlEVThvbjRpUjE5d0RXZjJiUHhRRlNMZDlqQXJmdUE0dGN1ODFwLVpDRGhxM0ZXQnRiRzUxZDhLSTFLVlVRYU9ERy1nMWFzdVR0eTNZQ2Fn?oc=5",
+  "date": "2026-12-21 14:40",
+  "org": "분산에너지 특구",
+  "id": "4cf6ed3f8aa88945",
+  "important": 1,
+  "first_seen": "2026-12-21 14:48:48"
+ },
+ {
+  "source": "투데이에너지",
+  "category": "news",
+  "title": "지역난방公 이세걸 감사, 지속가능성 창출 성과 입증",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KMGJQQkw3aVlEZjVDU1Q4a2hsWnNTS0lnMDFHbnVveDd2RWM3SE5HVkFRS0ZLR2Q0aXZTdGdlNjVtWk5LNHJSV1U1Q3draGRsNHFCUmh6SFRCVkVGWTNjcDhORWY0cVlpUE5UVA?oc=5",
+  "date": "2026-12-21 14:37",
+  "org": "지역난방",
+  "id": "436d7cd8ac7318e1",
+  "important": 1,
+  "first_seen": "2026-12-21 14:48:48"
+ },
+ {
+  "source": "에너지코리아뉴스",
+  "category": "news",
+  "title": "한전원자력연료, 공정채용 우수기관 인증 8년 연속 획득",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1YVjQxWVBGU0RVTFB2RGpNeXFRWFNSQ0kwcjJwNG5iQkRicmJPX05FaEtPRjRXTHd6Z3NzWm53SjFpUGh3OEhCVjBObGdjeDB1V1pHSmZQZXNmQ0owY3V5VXFZUVlKcGRGbjFKdnYzd2c?oc=5",
+  "date": "2026-12-21 14:36",
+  "org": "지역난방",
+  "id": "784b6d99fa9d95c7",
+  "important": 0,
+  "first_seen": "2026-12-21 14:48:48"
+ },
+ {
+  "source": "더페어",
+  "category": "news",
+  "title": "예방 감사·ESG 혁신으로 지속가능발전 앞당겼다…이세걸 한난 상임감사위원 수상",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5jZWEzNFJTXzRlcHVScHJPZWVPRnZBLWloS2toNUY5TmpJOGdTRU9TX0cyTG81ZS13MkZvM1BLN0pFdlA2RUtNUHhhQlh0NlA4d0FIU2VpeV8wY0RQR2hFdHFCTkd1NnNpZ01VSEtrSWjSAXRBVV95cUxNNjdwaktGcFhmRFFGQnNVR0k1NEg0RVB4NTMwX3I5UXU2OHN6THlmZkRsWVdsRlZPb194M3FUTU5QeXpTZU9EcGF3bnBRSTV1Rm9wYUp6dGtyODc0V19ZSlV5T3oxckQ2Uzd2Z1ZTaGVRaEhJdg?oc=5",
+  "date": "2026-12-21 13:34",
+  "org": "지역난방",
+  "id": "d78fc9b491db14fd",
+  "important": 0,
+  "first_seen": "2026-12-21 14:48:48"
+ },
+ {
+  "source": "이뉴스투데이",
+  "category": "news",
+  "title": "[에너지전환2050] 한전기술, 원전 넘어 해상풍력·수소로 탈탄소 확장",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1zQ3JrcTNOdjFBT3A3UXY0ZG04ZTF3X3h0QkRhcHVFZDJJQUtSQWlyVC14NTNwbXVPTF9tM0lXLWRRQXh2ZWs5U1BfTm42bXlOakN0ZzEwWEx5dEN5TzNFb0tld1VmZjFHMC0xUTZudW_SAXRBVV95cUxPWXhoWUlDQW1hRnkzWGF1RWR2cm9BUWR4aEZYTGgySTJtZFc5ZU4wUW8tZlJZVG1IMGZaUWl4R0o5bEswcTB5Y1UwSWVzODhXUHdySDAxRXU4eEptNlQwMHh4bzN0V2QtYzlpaWdzU1pWT0FzUQ?oc=5",
+  "date": "2026-12-20 14:05",
+  "org": "열병합발전",
+  "id": "e1d72e6f008d3272",
+  "important": 0,
+  "first_seen": "2026-12-21 14:48:48"
+ },
+ {
+  "source": "영남경제",
+  "category": "news",
+  "title": "유승헌 구미시의원 “길고양이 둘러싼 이웃 갈등, 행정의 ‘공존 안전망’으로 풀어야”",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8wZDZWaWJQOVFRTUU2aXR6am54cnRJWUVac0J5c3FWbkxOOFpkcm5DVERpWHJmU2oxUzNjSDRsVHdiNUZxREEwc29rN2VTaU5mNzdpT1NzVDFBUE45VlEwbmotLWd3MEE?oc=5",
+  "date": "2026-12-19 17:49",
+  "org": "전력수급기본계획",
+  "id": "ac15a38e3a30cfa8",
+  "important": 0,
+  "first_seen": "2026-12-21 14:48:48"
+ },
+ {
   "source": "핀포인트뉴스",
   "category": "news",
   "title": "이세걸 지역난방공사 상임감사위원, ‘지속가능발전인상’ 수상",
