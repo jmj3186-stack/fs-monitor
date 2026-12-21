@@ -96,26 +96,39 @@ def should_notify(it):
     return False
 
 
-def notify(items):
+CAT_ORDER = ["notice", "law", "bid", "news"]
+
+
+def notify(items, extra=None):
+    """이번 수집에서 새로 나온 글을 텔레그램 메시지 한 통으로 모아서 보낸다."""
     items = [i for i in items if should_notify(i)]
-    if not items:
+    if not items and not extra:
         return
-    if len(items) > 8:
-        lines = [f"🔔 <b>새 업데이트 {len(items)}건</b>"]
-        for it in items[:15]:
+    head = f"🔔 <b>집단에너지 FS 업데이트</b> · {NOW.strftime('%m/%d %H:%M')}"
+    if items:
+        head += f" · 새 글 {len(items)}건"
+    lines = [head]
+    if extra:
+        lines += ["", *extra]
+    for cat in CAT_ORDER:
+        group = [i for i in items if i["category"] == cat]
+        if not group:
+            continue
+        group.sort(key=lambda i: -int(i.get("important", 0)))
+        lines += ["", f"<b>{CAT_LABEL[cat]} ({len(group)})</b>"]
+        for it in group:
             star = "⭐ " if it.get("important") else ""
-            lines.append(f"• {star}[{esc(it['source'])}] <a href=\"{esc(it['url'])}\">{esc(it['title'])}</a>")
-        if len(items) > 15:
-            lines.append(f"…외 {len(items) - 15}건은 대시보드에서 확인")
-        tg_send("\n".join(lines))
-        return
-    for it in items:
-        star = "⭐ 핵심 · " if it.get("important") else ""
-        tail = f" · {esc(it['org'])}" if it.get("org") and it["category"] != "news" else ""
-        tg_send(f"{CAT_LABEL.get(it['category'], '🔔')} | {star}<b>{esc(it['source'])}</b>\n"
-                f"{esc(it['title'])}\n<i>{esc(it.get('date', ''))}{tail}</i>\n"
-                f"<a href=\"{esc(it['url'])}\">원문 보기 →</a>")
-        time.sleep(1.1)
+            lines.append(f"• {star}<a href=\"{esc(it['url'])}\">{esc(it['title'])}</a> <i>· {esc(it['source'])}</i>")
+    # 텔레그램 한 통 최대 4096자 → 넘칠 때만 나눠 보냄
+    msg = ""
+    for ln in lines:
+        if len(msg) + len(ln) + 1 > 3900:
+            tg_send(msg)
+            time.sleep(1.1)
+            msg = ""
+        msg += ln + "\n"
+    if msg.strip():
+        tg_send(msg)
 
 
 # ───────────── 실행 ─────────────
@@ -175,15 +188,19 @@ if m:
 smp = run("smp", "SMP", C.kpx_smp)
 if smp:
     market["smp"], market["smp_updated"] = smp, NOW.strftime("%Y-%m-%d %H:%M")
-    if CFG["telegram"].get("daily_smp_summary") and NOW.hour >= 7 and state.get("smp_sent") != NOW.strftime("%Y-%m-%d"):
+    if CFG["telegram"].get("daily_smp_summary") and TG_TOKEN and TG_CHAT and NOW.hour >= 7 and state.get("smp_sent") != NOW.strftime("%Y-%m-%d"):
         d = smp[-1]
         p = smp[-2] if len(smp) > 1 else None
         diff = f" (전일 {d['avg'] - p['avg']:+.2f})" if p else ""
-        if tg_send(f"⚡ <b>오늘의 육지 SMP</b> {esc(d['day'])}\n평균 <b>{d['avg']:.2f}</b>원/kWh{diff}\n"
-                   f"최고 {d['max']:.2f} · 최저 {d['min']:.2f}"):
-            state["smp_sent"] = NOW.strftime("%Y-%m-%d")
+        smp_line = [f"⚡ <b>오늘의 육지 SMP</b> {esc(d['day'])}: 평균 <b>{d['avg']:.2f}</b>원/kWh{diff} "
+                    f"(최고 {d['max']:.2f} · 최저 {d['min']:.2f})"]
+        state["smp_sent"] = NOW.strftime("%Y-%m-%d")
+    else:
+        smp_line = None
+else:
+    smp_line = None
 
-notify(new_items)
+notify(new_items, smp_line)
 
 # 최신순 정렬, 오래된 건 잘라내되 id는 기억(재알림 방지)
 feed.sort(key=lambda i: (i.get("first_seen", ""), i.get("date", "")), reverse=True)
