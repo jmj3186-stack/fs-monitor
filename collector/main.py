@@ -165,15 +165,17 @@ def notify(items, market, daily=False, recent=None):
     items = [i for i in items if should_notify(i)]
     if not items and not daily:
         return
-    tag = "새 글 알림" if items else ("수동 브리핑" if os.environ.get("MANUAL_RUN") == "1" else "아침 브리핑")
+    tag = "수동 브리핑" if os.environ.get("MANUAL_RUN") == "1" else ("아침 브리핑" if daily else "새 글 알림")
     lines = [f"🔔 <b>[{tag}] 집단에너지 FS 에너지 브리핑</b>",
              f"조회 시각: {NOW.strftime('%Y.%m.%d %H:%M')} KST"]
     lines += market_lines(market)
     if items:
-        lines += item_lines(items)
-    elif recent:
-        lines += ["", f"📌 <b>최근 주요 소식</b> (공고·고시 3일, 핵심 뉴스 24시간 · {len(recent)}건)"] + item_lines(recent)
-    else:
+        lines += (["", f"🆕 <b>새로 올라온 글</b> ({len(items)}건)"] if daily else []) + item_lines(items)
+    ids = {i["id"] for i in items}
+    rest = [i for i in (recent or []) if i["id"] not in ids]
+    if rest:
+        lines += ["", f"📌 <b>최근 주요 소식</b> (공고·고시 3일, 핵심 뉴스 24시간 · {len(rest)}건)"] + item_lines(rest)
+    if not items and not rest:
         lines += ["", "새로 올라온 공고·고시는 없습니다."]
     while lines and not lines[-1]:
         lines.pop()
@@ -264,7 +266,7 @@ daily = bool(daily or (TG_TOKEN and TG_CHAT and os.environ.get("MANUAL_RUN") == 
 if daily:
     state["smp_sent"] = NOW.strftime("%Y-%m-%d")
 recent = []
-if daily and not new_items:   # 새 글이 없으면 최근 소식을 정리해서 브리핑을 채움
+if daily:   # 브리핑 때는 최근 소식을 정리해서 함께 보냄
     d3 = (NOW - dt.timedelta(days=3)).strftime("%Y-%m-%d")
     h24 = (NOW - dt.timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")
     # 공고·고시: 최근 3일치 전부 / 뉴스: 최근 24시간 핵심 키워드 기사 중 비슷한 제목은 하나만
