@@ -161,21 +161,36 @@ def item_lines(group_items):
 
 
 def notify(items, market, daily=False, recent=None):
-    """새 글 + SMP·유가를 브리핑 형식의 텔레그램 메시지 한 통으로 보낸다."""
+    """핵심 → SMP·유가 → 그 밖의 소식 순서의 브리핑을 텔레그램 한 통으로 보낸다."""
     items = [i for i in items if should_notify(i)]
     if not items and not daily:
         return
+    new_ids = {i["id"] for i in items}
+    pool = items + [i for i in (recent or []) if i["id"] not in new_ids]
+    rank = {"notice": 0, "law": 1, "bid": 2, "news": 3}
+    imp = sorted([i for i in pool if i.get("important")], key=lambda i: i.get("date", ""), reverse=True)
+    imp.sort(key=lambda i: (i["id"] not in new_ids, rank.get(i["category"], 9)))   # 새 글·공고 먼저
+    oth = [i for i in pool if not i.get("important")]
+
     tag = "수동 브리핑" if os.environ.get("MANUAL_RUN") == "1" else ("아침 브리핑" if daily else "새 글 알림")
     lines = [f"🔔 <b>[{tag}] 집단에너지 FS 에너지 브리핑</b>",
              f"조회 시각: {NOW.strftime('%Y.%m.%d %H:%M')} KST"]
+    if imp:
+        lines += ["", f"⭐ <b>핵심 {len(imp)}건</b>", ""]
+        for it in imp:
+            icon = CAT_LABEL.get(it["category"], "🔔").split()[0]
+            new_tag = "🆕 " if daily and it["id"] in new_ids else ""
+            meta = " · ".join(x for x in [esc(it.get("source", "")),
+                                         esc(it.get("org", "")) if it["category"] != "news" else "",
+                                         esc(it.get("date", ""))] if x)
+            lines += [f"{new_tag}{icon} <b>{esc(it['title'])}</b>", meta,
+                      f"출처: <a href=\"{esc(it['url'])}\">{link_text(it)}</a>", ""]
+    while lines and not lines[-1]:
+        lines.pop()
     lines += market_lines(market)
-    if items:
-        lines += (["", f"🆕 <b>새로 올라온 글</b> ({len(items)}건)"] if daily else []) + item_lines(items)
-    ids = {i["id"] for i in items}
-    rest = [i for i in (recent or []) if i["id"] not in ids]
-    if rest:
-        lines += ["", f"📌 <b>최근 주요 소식</b> (공고·고시 3일, 핵심 뉴스 24시간 · {len(rest)}건)"] + item_lines(rest)
-    if not items and not rest:
+    if oth:
+        lines += ["", f"📋 <b>그 밖의 소식 {len(oth)}건</b>"] + item_lines(oth)
+    if not pool:
         lines += ["", "새로 올라온 공고·고시는 없습니다."]
     while lines and not lines[-1]:
         lines.pop()
