@@ -243,9 +243,7 @@ def market_prices():
             meta = j["meta"]
             closes = [c for c in j["indicators"]["quote"][0]["close"] if c is not None]
             price = meta.get("regularMarketPrice") or closes[-1]
-            prev = meta.get("chartPreviousClose")
-            if len(closes) >= 2:
-                prev = closes[-2] if abs(closes[-1] - price) < 1e-9 else closes[-1]
+            prev = closes[-2] if len(closes) >= 2 else meta.get("chartPreviousClose")
             chg = (price - prev) / prev * 100 if prev else 0
             out.append({"name": name, "symbol": sym, "unit": unit,
                         "price": round(price, 2), "change_pct": round(chg, 2),
