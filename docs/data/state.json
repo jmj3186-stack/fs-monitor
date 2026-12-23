@@ -4,5 +4,9 @@
   "mcee": true,
   "news": true
  },
- "smp_sent": "2026-12-23"
+ "smp_sent": "2026-12-23",
+ "old_ids": [
+  "be04e99aefe445e0",
+  "a8b6f07b21f0a616"
+ ]
 }
