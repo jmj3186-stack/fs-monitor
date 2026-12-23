@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-24 01:16:52",
+ "updated": "2026-12-24 06:24:06",
  "jobs": [
   {
    "key": "kpx",
    "label": "전력거래소",
    "ok": true,
    "count": 46,
-   "secs": 6.3,
+   "secs": 5.2,
    "error": ""
   },
   {
    "key": "mcee",
    "label": "기후에너지환경부",
-   "ok": true,
-   "count": 17,
-   "secs": 3.4,
-   "error": ""
+   "ok": false,
+   "count": 0,
+   "secs": 8.4,
+   "error": "가져온 항목 0건 (사이트 접속 차단 가능성)"
   },
   {
    "key": "news",
    "label": "뉴스",
    "ok": true,
-   "count": 237,
-   "secs": 2.5,
+   "count": 280,
+   "secs": 2.7,
    "error": ""
   },
   {
@@ -30,7 +30,7 @@
    "label": "국제 유가·가스",
    "ok": true,
    "count": 5,
-   "secs": 0.2,
+   "secs": 0.3,
    "error": ""
   },
   {
@@ -38,7 +38,7 @@
    "label": "SMP",
    "ok": true,
    "count": 7,
-   "secs": 1.0,
+   "secs": 1.2,
    "error": ""
   }
  ],
