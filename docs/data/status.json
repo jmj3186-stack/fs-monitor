@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 00:24:14",
+ "updated": "2026-12-25 05:46:34",
  "jobs": [
   {
    "key": "kpx",
@@ -14,15 +14,15 @@
    "label": "기후에너지환경부",
    "ok": true,
    "count": 21,
-   "secs": 4.5,
+   "secs": 3.8,
    "error": ""
   },
   {
    "key": "news",
    "label": "뉴스",
    "ok": true,
-   "count": 246,
-   "secs": 2.7,
+   "count": 263,
+   "secs": 2.5,
    "error": ""
   },
   {
@@ -38,7 +38,7 @@
    "label": "SMP",
    "ok": true,
    "count": 7,
-   "secs": 1.2,
+   "secs": 1.1,
    "error": ""
   }
  ],
