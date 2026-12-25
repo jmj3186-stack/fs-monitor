@@ -1,5 +1,71 @@
 [
  {
+  "source": "비건뉴스",
+  "category": "news",
+  "title": "열병합발전소 증기, 터빈 지나 공장 공정열로",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52Y2s0MXZzTVBBS2xFNEtSX0RsUWtNMTdhX21CbFdKUlVsVmtmbzR0QXJmMTJCdVo3WVVOMDU0VEJWS2Z6eG9FOGpwYkVXcHBqVmxVQV9CbjRsWWkwSWhEcDRuY0dTUQ?oc=5",
+  "date": "2026-12-25 08:43",
+  "org": "집단에너지",
+  "id": "ba6cf41357e1a3b6",
+  "important": 1,
+  "first_seen": "2026-12-25 09:53:34"
+ },
+ {
+  "source": "이투뉴스",
+  "category": "news",
+  "title": "동서발전, 울산 옥동변전소 권역서 분산에너지 특화사업 추진",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NeVZ5Z09RT3VnQlFuc2tfVUtyemNsS2p1WmM0YVFyRmpkbHJ2S2h6a3hYUTA1VXJUVktHd29VX1VESlBJRE5vTU8zN25GVUlMbTN3Yk4yZnpqcGphYzh3ZUpCUXFyVmx10gFrQVVfeXFMTUJjc1VkNWIwTjAyMXZjS1BfSXoycGp3c1RJNklfbG85WnB4RFRiMTlhLUlaY3ZhZlFtMGppcHFtZWtHcl83bmpOUDBqM1Q2Qk5oV3dmVGtvLUxaMFFrR1h6TW1SQ1NpcjNvdVk?oc=5",
+  "date": "2026-12-24 14:15",
+  "org": "집단에너지",
+  "id": "0af5839f7af83de1",
+  "important": 1,
+  "first_seen": "2026-12-25 09:53:34"
+ },
+ {
+  "source": "웹이코노미",
+  "category": "news",
+  "title": "여주 가남읍, 분산에너지특화지역 선정…전력 83% 재생에너지로 공급",
+  "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Nc19VeFpIQjFLZ251NGNTZ1RyMzdPRTMzemRkc3hWakdFTktCTWtVNFN0aThMZlBCeTFpczhtRzM0eXNsd0t6NlNfMGFFVTBtdUg2RnpyN1JMUXJ1N3ZTUmdBU0Q4M0NyREI3eXAxeEk4UQ?oc=5",
+  "date": "2026-12-24 12:59",
+  "org": "분산에너지 특구",
+  "id": "41dbe3b3afda79f6",
+  "important": 1,
+  "first_seen": "2026-12-25 09:53:34"
+ },
+ {
+  "source": "전기신문",
+  "category": "news",
+  "title": "남부발전, 고양창릉 복합 착공 앞두고 막바지 점검",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5uekdIdXlIZTdsMWtOMEMwTVVpbmh1RGZhdHkxd3hoeml3UVVURXhLYVhlWlRNVnVaUXpsdm1iXzBlaUR2aDZKZDMzcFJHTTdSUFFvWmVKM3hvVGNJdFZkX0xXbmdDTEVyOGtxNNIBcEFVX3lxTE04OXJ6bUZCVVh6c3FrVDF6MFFkYndvRzg0R1dwM2dORUZ0LThnRTBoSGlnU2U3VFR6Q1U1RUNVOGN1Mkh3dW1RSkR5OXltLUEwWkNoNjZfaUpmVUJfM1A3MDFVY04zYzVBWWxiX192TGg?oc=5",
+  "date": "2026-12-24 11:58",
+  "org": "집단에너지",
+  "id": "ccd7d67fc9095da6",
+  "important": 0,
+  "first_seen": "2026-12-25 09:53:34"
+ },
+ {
+  "source": "워터저널",
+  "category": "news",
+  "title": "[울산시] 울산시 남구 옥동 일원 분산에너지특화지역 2기 지정",
+  "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1FbmxOTjNFcnBlbl94cG95d1NHTGIwbTQ1T2hHYTJ1Z0NvRS1LeUo4anNGS0hqZzVycHVtVmlCZ0dhemZGMDBtMEZCRVF3WEFLSnVUY1FoS3ZZdFh5S2JZaW9YcTgwT2l0VC0zRW5IcnY2QdIBdkFVX3lxTFBUTlB0ejJXWlljcVpIVHllY2d5Qk5TdUJ2cmJucHRUMVBZTFM3OTd5cDhfZVlLOUhQemhoc0p6OHoyd3dPN1RWTmIzbkxLR0h4RDE2eWZ4TmNEWEhaT0dMUk1zeTRYSlM2NUZLN0sxaG9nNU10RVE?oc=5",
+  "date": "2026-12-24 08:30",
+  "org": "분산에너지 특구",
+  "id": "3656162ea1cc8d44",
+  "important": 1,
+  "first_seen": "2026-12-25 09:53:34"
+ },
+ {
+  "source": "이투뉴스",
+  "category": "news",
+  "title": "에너지나눔과평화, 서울에너지플러스 사무국에 취약계층 기부금 3100만원 전달",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90TFZuOUhreXpxQjZaSUJDVUtXUVRxMjZhUUVJMHRpMndxQVA0dGRJa3RENWQ0SWNwM0dkOXFMYWNMWi0yeEM1ZHI0SnBQcnpENHZ0RG9xU2kwaXhYSUlPNmplZ3F3SmfSAWtBVV95cUxPNTVLY29rRDR5TVlUY19XR3Bqd3Q2YmJQX2lQWEVRNjBMYjIzbThxajA2QTg5ZjE1TUw0cm42dWp5cENRVkNDZnBQU0FWOGU0OV9nYlZUejlTVzcwQ1hMNEc4VTRCYXFCajFsbw?oc=5",
+  "date": "2026-12-23 18:20",
+  "org": "집단에너지",
+  "id": "cd9d941815a1d65c",
+  "important": 0,
+  "first_seen": "2026-12-25 09:53:34"
+ },
+ {
   "source": "전자신문",
   "category": "news",
   "title": "여주 가남읍 '분산에너지특구'…전력수요 83% 재생에너지 공급 목표",
@@ -6530,72 +6596,6 @@
   "date": "2026-12-20 18:29",
   "org": "지역난방",
   "id": "d78d93ee67b2d80a",
-  "important": 1,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "에너지플랫폼뉴스",
-  "category": "news",
-  "title": "지역난방공사, AI 기반 경영혁신 가속… ‘AXis한난’ 전략 의결",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBtZno5LVNweGh4aVhoM0tsZ21KMV9xeXRJaW9zN2ppejNScjVRQmRDQkpvTFdSRk5rbkl2V2stWEJwdmtTb3ROdHYyZ1oxX2hBUzJ1SmJmTDl3WkdfUWJxeFZlVElFZllZMUN2c9IBcEFVX3lxTE1GVmRVdUFmUW1HeUJvYWI5ZEVKMWFiRWhrNEJDeHIzOTdJbmpCd0UyRFRNVkthNkIxYlV6VHNmQi1fUW4xYS1Ba3M2bkhQODY1Ui1pYjYtaFVIVDdNVVRVaDhQLWVPNF9wQVFRZUJsZ0s?oc=5",
-  "date": "2026-12-20 18:03",
-  "org": "집단에너지",
-  "id": "5e1a04878aae5ac0",
-  "important": 1,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "이투뉴스",
-  "category": "news",
-  "title": "[속보] 미래엔서해에너지, 홍성군 가스배관 손상 복구 완료…도시가스 정상 공급",
-  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB4c0FrWVVpajRZOTMyNl9Xeng0Um5XQnBFR1ZZdWllME1TMkh1ckswNDBCQnlhd1J1b2FtOTJydzNNS1hUSHM1MXNlaTRENGlCUkpENGRzYThUVlVUSnlNbzJDNFpnRWvSAWtBVV95cUxNQU45R0RqZEdvakFZMHBueS03YWlIbzNkdnZiamVwRFlKVkxtQ0Z1NXN6UXB5dVZVNWNlWTRDT0hwVUtLc3VvZ05SbDVQQU9qaE9TUkZvaHpjU1JVRm9NQmZmdHRScmVKanNfZw?oc=5",
-  "date": "2026-12-20 17:47",
-  "org": "집단에너지",
-  "id": "e40078266bff4ca2",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "경남도민신문",
-  "category": "news",
-  "title": "국민의힘 박상웅 의원 ‘사랑의 연탄 나눔’ 봉사활동 진행",
-  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PZVYtZllRNFZZdmloSTBzaVk0eTE4WTJ4RU05aklJV2xZb1RuazBBTUhPTGVodUhnM1pGQzlPYUJIb0VqNUw2TGRkWnAxMUxzTEo0UkVCZmpTcFBHZVBqdGN6Y194QWJ6?oc=5",
-  "date": "2026-12-20 17:46",
-  "org": "지역난방",
-  "id": "3a2b720cb9ac51a4",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "BBS불교방송",
-  "category": "news",
-  "title": "충북도, 항공·철도·도로 이어 마지막 관문 '2차 공공기관 이전'도 풀어낼까",
-  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBBOTNWSHpjUGhmZHZXNnlQY1RKMkNBU3VIdFVvU3hIb2JqaERlVkh5TS11N3pEcUExV1ViOTVJelBtd3JhY1lzWl9XMGZCeGVfTWsxOHAzLVh2VHdqQVpZcVVvczRRY0V5c293?oc=5",
-  "date": "2026-12-20 17:30",
-  "org": "지역난방",
-  "id": "483da12c616352e1",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "자본시장뉴스",
-  "category": "news",
-  "title": "롯데마트 임직원 끝전 기부금…취약계층 250가구에 난방키트",
-  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9mWTVqX3FjSEx1RTZRcTN2b1VoNWMtWUdVcmQtWEpVQ2Y4MGctWjVpTVJUTkdtMnJWVmIzNFFwWGNraktuak9LQ3BhdlVGS0ZmTkl1OFBEN1dPYmkwMXdCNFI2OC0wSWZT?oc=5",
-  "date": "2026-12-20 17:30",
-  "org": "지역난방",
-  "id": "4b94f8fdae72f94d",
-  "important": 0,
-  "first_seen": "2026-12-21 14:21:10"
- },
- {
-  "source": "전자신문",
-  "category": "news",
-  "title": "김성환 기후에너지환경부 장관이 지난달 2일 서울 서초구 한강홍수통제소에서 열린 '전력수급기본계획을 위한 원전 공론화위원회 출범식'에 참석해 참석자들과 기념 촬영하고 있다. 연합뉴스 [기후에너지환경부 제공. 재판매 및 DB 금지]",
-  "url": "https://news.google.com/rss/articles/CBMihw5BVV95cUxQV1dyRUROcE1QOThVSzA3U1pONjladFFuSWtxZUcyM0FHY1NtV3B3dzZvOE8ycjRrQXBLT1FiVkJiU09zbTYyY2ZCemd4ZzB3Q1RQeDdPbDhKbUJFTnpSZkcxMmhvVGFsRDFjNUFSRmZpVjJfaVFqZHZqYjVrV2IweURLOUhkYU4xUUk1ME9CcFlkc1YyMzcyVjNXQkszWFBPalJHazlKR1g2QTBJVXNVanliZExramxqdHhxS2xfY3dEekRIR2RJYUtMcHh6WHpwWXhPUDE1WkQydi15bG13S28ybmRiVDZndnhkMDFsTmRkYWFfcmp0QlVKcTh1WTZJbERlX3dKSUljdm1iRlpqa1BqWGZVZ195bTR1Vnl3QVVZbXhXbjVMVGxfNlZwU0cwZlRYNGFKS0RMQWdISkxYUU9YaXlNOThIbzc4Y21TcTJhOG1jWm1aTXdTWm1pSU5ZSHF1Ny1abjNhbkczdTM4VTd6Q1JmbXJHVnZ4U2lzODhlUVpDNU96c2RIN0N2ZVdUYkNuME4yLUdSX0VGcDc1dUlFTk9ReVFUYWdVaTM2OVkzSFlpYm5rbmllYkR0aUZ3SHJ6d0lmZlVUSVZHOFdBSkRkYlpMOUFuVGNVNUtNWldNVEI2NVd6NEVOVUNoT0NUVUpNd3RTeGRTMVlJLVcySEF1Q3NPZGdJeTA3LWY1SUNpWkIxYkgxRlF1VlQ3MkN5ZzAwLVdMeWVWUGpvNElMQmk2SUw3SEw5cWpTMXlCM0NnSEhObUhqbkI4NDZFdWwwWU93cng5cWRCWTR5T0NNam1zOFV4NnVyRFRiMzRBVWtJVWo1TTU4T3FoR3p5eTd0dWR5aVlsd3Q1S3VXNmJ3OFVpRkNIRzNSMFRkZERieUtCWjRVUk9SeDJpX2FFNEVKdVdIckVFalBLMlZKVG1vUnNoclM0amczRDRSOUFqbm1EQ3VSdk1uVkZIZkgtd2tfT0JaSndUNXFvMEVHdHFnUXFJT2FraE1qdktjelJOU2x1Z2RFa1dGVC1LRmI1SmtRdWJId0Z5TUxoZ2pUZG1NSVprMzQ0WnZrYkZBM1gxbzU0UU1acEYxQjJ0dFIxSDg5N0tTLVR4ZEhoQVI4ZnAzVlRGbVhyYzczTVNPeE1sc0t3Z2hPc196MlA5WF9xUjhhRTlaUDkwYlRpRXJOa05zd1gtTjRnWHIwM1oyZFg1Q01WMDV5bkpmU1NfUi1UTEFQWDRGbEtXWHJkcHA5elRQZW1kQWZxZENXa0NET3BFVko3YlRRa3FEem1weEdsdTZ4dkVnSDRnRWowWENMVnhqa3JPQ29DZGdoSXZ5WktLMmc5dDY3enYtX2U4U2tiWVlxVkZhVmdMa1Rpb241NjFpYVZnT092cnJxNkhuVHBoVmF0VVl5dEpvWkQ2M2VqWmZHdzBHRWdnWE9TX0V5cE40aS1jc3lmcUxrN2xFZDdwZmJZaFdJNWJHalhGbFFhSWJISFVFT2dqWHdrVzZiaHM4dUl6VzJTTV9EeFNhaEMxZHI5ZHR1R0QzVVhpZk1sWjJxdGtZQlM3cFZQYXcwMWphZGNtYUtqczRsbl9vR3V0emdkNWFiSU1QNGJjLTFPRUdSSE4yNHQ2S2tqYkRoeFZReExaOGFLMEVJTkF1QVlfNTZkYjJQMVcyQmhoRDBHdFZCM3NFN013SkRBeUVySEc3dHV6b0U4Z0dYcXBwM09KRXZlSGlXQk9HMTZPaW16X1FreWZZeGZyWUxlQjhTX0Y5djlZcmR0RmdQdXUwTHNsQXR5UlUzVmYtQU9iTEZLd0oyQ0hzdlZqT3RiUTU2VU1WbUxvcWpITmtvdUhWdFA0bG9FS19lMi1vbE9JdkxXaVZjVHNKODhVQ3REeWZpM3RyMWdjXzFoQ0tpUlpqNTc5MXQ5NEpyYjJhX3dOdUEwM1BGTDZVS3pDWTBOLXd0ZkgyQWVGS3ZXc0VVQ0w1ZF9oQzYwdUdRQXQzVWdPX1Z1WHhYNzRhSjJjckdMYUpLRTVJWDd3cVQ3YXYtT1lTUGVaRUNMMnRDZHVwQVNjc2RmUE1mZHJxUVBnLVF3SGE1a2ZzbkxfUFNVNXpWN0UybWxJNXFFNTYzazhuWXBoZmVOTHdnS0dITW1KSDNHNHJYdlhNb0hwMjBuMFBPZmd6Snd4ZVRSbS1PTVJpUUNZMGpnX0lyMk5kM0xINER4RkpUa1YxVlBUM0Jnams4Z0dPV1ptcElqYVprSEVlS1BtOGtGR19xbnRZRnZNSnphdklpNm5icW9ZQmhueUNqY21NdjJNdE5aOWxUT0JIblBGMjlLMXM3X2JXWUFmaVRmXzRYbzRORVRzdGEtNmU5NmhjV19WUUdKbUJZU1RZWUtSaVEwbkpLUG80UTA3aw?oc=5",
-  "date": "2026-12-20 16:07",
-  "org": "전력수급기본계획",
-  "id": "44a9e3324e855308",
   "important": 1,
   "first_seen": "2026-12-21 14:21:10"
  }
