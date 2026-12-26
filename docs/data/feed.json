@@ -1,5 +1,60 @@
 [
  {
+  "source": "더구루",
+  "category": "news",
+  "title": "체코, 탈석탄 속도 '지역난방 현대화'에 12조원 투입...韓기업에 기회",
+  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAtRW91c1g0dzRjWDlTUnBacEtjOGFhb1NFako2bjVHWHJ0eXlTZmdYV21XUDJOSzZyT2szazVzbUM5Nmh3d2FoMVhnQWZLVVo5aVJXZlFPcHZuU0c1VHZ3endITQ?oc=5",
+  "date": "2026-12-27 00:00",
+  "org": "열병합발전",
+  "id": "e46a325bcac25f91",
+  "important": 1,
+  "first_seen": "2026-12-27 03:28:31"
+ },
+ {
+  "source": "투데이광주전남",
+  "category": "news",
+  "title": "전남광주통합특별시, 남구·서구·북구 분산특구 지정…주민·기업에 전력 직접 공급",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zVWhsU0E1MU9oZDhpdzVfUEFhMFg3LTZyRmkyM0E0QmlxUWt3anVMZWhEdkZjcEFDSkZibm9ySGoyTzdmYm1sNXNySkU3TDRNMUd5QndOY3p4RTBNSGk5eC1XU0JPT1R6RVJKNmtodWE?oc=5",
+  "date": "2026-12-26 21:55",
+  "org": "분산에너지 특구",
+  "id": "50ce3fde6f01b720",
+  "important": 0,
+  "first_seen": "2026-12-27 03:28:31"
+ },
+ {
+  "source": "아주경제",
+  "category": "news",
+  "title": "성탄 휴전 끝나자마자 러, 우크라 수도 공습…물·난방 끊긴 겨울",
+  "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4weEVJN3FSeko2YVRlWjBMTlNBMVo2TW1SamxvY0ZGci1sTGlNMlNLLUwzc0xqbFJkV2dNYk1RN1laQWE0aU5RT3VNS2h2c2VpcGd2OTZ0dkVGZw?oc=5",
+  "date": "2026-12-26 20:55",
+  "org": "지역난방",
+  "id": "4b77fda60c919c6c",
+  "important": 0,
+  "first_seen": "2026-12-27 03:28:31"
+ },
+ {
+  "source": "일등방송",
+  "category": "news",
+  "title": "나주시, 2차 공공기관 빛가람혁신도시 이전 환영",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5NbzJlZUVkV1lVQUl6dTJyVF9CMEl6eE1IS2FrRTFfSDRHZHB1V3p5T05qajBMMF8zaUtwVEhBYUxOUENTV3c?oc=5",
+  "date": "2026-12-26 19:53",
+  "org": "지역난방",
+  "id": "e6b9e0def503964f",
+  "important": 0,
+  "first_seen": "2026-12-27 03:28:31"
+ },
+ {
+  "source": "유스연합",
+  "category": "news",
+  "title": "남구·서구·북구 3곳 분산에너지 특화지역 지정…140억 원 투입 주택·차고지 전력 직접거래",
+  "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAwYWljVHFjaEQ0bThuVkZ4Nk1MdktSb3BGR0xWOXdQV0pJSFQzTlBCUE9KeC15dGtlOFFYZDVCUERvekJhVnJHd0FwREpOS1lVX3lZ?oc=5",
+  "date": "2026-12-26 19:35",
+  "org": "분산에너지 특구",
+  "id": "f9cce73a7f6d5d40",
+  "important": 1,
+  "first_seen": "2026-12-27 03:28:31"
+ },
+ {
   "source": "한국공공정책신문",
   "category": "news",
   "title": "아파트 베란다 태양광으로 냉난방비 절감…남구·서구·북구 분산에너지 특구",
@@ -6543,60 +6598,5 @@
   "id": "a8ac84a4c977162e",
   "important": 0,
   "first_seen": "2026-12-22 11:53:34"
- },
- {
-  "source": "에너지프로슈머",
-  "category": "news",
-  "title": "日 원전 재가동에 LNG 수입 줄인다…한국도 정책 불확실성 걷어내야",
-  "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1kZ1pSTnljajZnT2otSU5HaVpzUHhJc1dUVWxWQ1F4SkNzZVBGZ2pzS3VhbmhTb2E2WEhqZ3NIRk50WHRjODZ2TWc0ZGw?oc=5",
-  "date": "2026-12-22 05:11",
-  "org": "전력수급기본계획",
-  "id": "61cfe83f5a37a5c7",
-  "important": 0,
-  "first_seen": "2026-12-22 11:53:34"
- },
- {
-  "source": "서울경제",
-  "category": "news",
-  "title": "불어난 사업비에 전력망 병목…12차 전기본까지 ‘흔들’",
-  "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1sdVlMR0c2STFfcURLaThuWEFpNDNCV0JGa1ZVYTlQNnNsaGlEQTZvOXlGWXVPTnZibzA0WWVZaWFnSGZFRXFVZlRNM0M2cXFBeHfSAVNBVV95cUxPWF9OTVZ3VUdfd2ZiNUdkclFGV2RwdTVDSGVVeFlzc2ZqSkpTX2tibEJxMm85aEJGdURtUmJRRGtPeWNpVWNIWlJWVkIxM09abGN4SQ?oc=5",
-  "date": "2026-12-21 17:35",
-  "org": "전력수급기본계획",
-  "id": "250b6feb0c564e9a",
-  "important": 1,
-  "first_seen": "2026-12-22 11:53:34"
- },
- {
-  "source": "컨슈머타임스",
-  "category": "news",
-  "title": "이세걸 한국지역난방공사 상임감사위원, '지속가능발전인상' 수상",
-  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzbWNPMmtMOG91Qmw5WFRoU2Jra3Z2aV9DU2JXZVVSSVJkMmlxQVlRSU40czBCMG5OWXVSWXpRMm5sMmpoNG1XZTBTWjdMeDY4VjdvSnNGeHlZZXJOYWJyeWdPQXR0NjFfYUE?oc=5",
-  "date": "2026-12-22 04:08",
-  "org": "지역난방",
-  "id": "9bdc2f0ed0ecdce6",
-  "important": 1,
-  "first_seen": "2026-12-22 06:43:21"
- },
- {
-  "source": "천지일보",
-  "category": "news",
-  "title": "이세걸 한난 상임감사위원, 감사혁신 리더십 인정받아 최고감사인상 수상",
-  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWTU93Y21SRzJtR0doODNvTFZ5Q3htdXFaMVpKejZuTW1DbzBXOUFEWHZ3emxQTHJUTENhblp4cEJ0YXQ4eDBpVmM1dzF5V3dYZHNKZU1GM18xTjlRaTRaT1AzaDFWcHBTYlE?oc=5",
-  "date": "2026-12-21 23:21",
-  "org": "지역난방",
-  "id": "62fb5721c071e540",
-  "important": 0,
-  "first_seen": "2026-12-22 06:43:21"
- },
- {
-  "source": "이투뉴스",
-  "category": "news",
-  "title": "삼천리그룹 임직원 성금 조성…취약계층 지원 3억원 기탁",
-  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9KZmo0T2NYcXlkelZWX29vczl2S2NWMTZ2STBqbEpjOXBuMGZpaUZCWENUbWg1NHY3WnlPc0g4OC1aUnFPNVZQTDlUamRtOWUtSlhCZ3pxOEE5V1JzbUUzUkw1bG5QRTjSAWtBVV95cUxQWFdOSEFvNnItbHBSeUU2dEQxZ1cxZ1kyX2hEMkdiYTd4X2ttaUVIejJQRjFaR3BvcW5SZnpaY1FEUGFKbUo2NUNadjBWbWo3N0FXNzZ4Y3hRejBlcFV3ME9sN2ZrNW94Yk9JTQ?oc=5",
-  "date": "2026-12-21 22:33",
-  "org": "집단에너지",
-  "id": "9b174380a528ccef",
-  "important": 0,
-  "first_seen": "2026-12-22 06:43:21"
  }
 ]
