@@ -4,8 +4,8 @@
    "name": "WTI",
    "symbol": "CL=F",
    "unit": "$/bbl",
-   "price": 80.93,
-   "change_pct": -0.44,
+   "price": 80.63,
+   "change_pct": -0.81,
    "spark": [
     83.68,
     83.08,
@@ -35,8 +35,8 @@
    "name": "Brent",
    "symbol": "BZ=F",
    "unit": "$/bbl",
-   "price": 88.22,
-   "change_pct": -2.68,
+   "price": 87.94,
+   "change_pct": -2.99,
    "spark": [
     94.61,
     95.44,
@@ -66,8 +66,8 @@
    "name": "Henry Hub",
    "symbol": "NG=F",
    "unit": "$/MMBtu",
-   "price": 3.12,
-   "change_pct": -11.8,
+   "price": 3.13,
+   "change_pct": -11.77,
    "spark": [
     3.27,
     3.49,
@@ -97,8 +97,8 @@
    "name": "TTF 가스",
    "symbol": "TTF=F",
    "unit": "€/MWh",
-   "price": 63.87,
-   "change_pct": -3.96,
+   "price": 63.82,
+   "change_pct": -4.04,
    "spark": [
     87.3,
     83.2,
@@ -157,7 +157,7 @@
    "time": 1798259478
   }
  ],
- "market_updated": "2026-12-27 03:28",
+ "market_updated": "2026-12-27 07:18",
  "smp": [
   {
    "day": "12.21 (월)",
@@ -384,5 +384,5 @@
    "min": 5.99
   }
  ],
- "smp_updated": "2026-12-27 03:28"
+ "smp_updated": "2026-12-27 07:18"
 }

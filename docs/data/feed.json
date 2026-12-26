@@ -1,5 +1,27 @@
 [
  {
+  "source": "목포타임즈",
+  "category": "news",
+  "title": "전남광주시, 3개 자치구 분산특구 추가 지정 쾌거",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBoS294OEtNTkhhX3NUcHhtNFhOd0FaRGZlbnYxeGNSaTFRUnNGOFh5R21LTmtFSUVnVDgyb1pSa3QydDJGMHlCT3NCbXJLcTctekUwaHJ1anNheEhfeDg3SWlnaGc2OTYzWTFGNllR?oc=5",
+  "date": "2026-12-27 01:49",
+  "org": "분산에너지 특구",
+  "id": "1ec0fc84d0cd3cdd",
+  "important": 0,
+  "first_seen": "2026-12-27 07:18:34"
+ },
+ {
+  "source": "한스경제",
+  "category": "news",
+  "title": "광주 남·서·북 3곳 자치구 '에너지분산특구' 지정",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4wT2NoVnZoRzlnOXU2NGwxcmtWMHZrVnFsWXo1eFBOM0JJVU96eWpTUWIzSGlNZ0JWUTRiT0l3SElXcGJ2NlVhSUhCNGl5RHJVOHVMNFR6THllNHFQRFZZQ182WFVQYjFOaDBEWdIBb0FVX3lxTE54d1ZGUFFJN1NWVUYwSzFVMlotdThtZ0hURnBWYWtoVVhKd05ZanphWExTZGU1ZUd4RG1mcjFpRThBdWw5c0VJMkxzWXNJU3Z4bTVVUC0yLWxwRHRBLUdUeVZtSnlRZll1SFY3Wmlycw?oc=5",
+  "date": "2026-12-26 07:14",
+  "org": "분산에너지 특구",
+  "id": "8721b5736e00d528",
+  "important": 0,
+  "first_seen": "2026-12-27 07:18:34"
+ },
+ {
   "source": "더구루",
   "category": "news",
   "title": "체코, 탈석탄 속도 '지역난방 현대화'에 12조원 투입...韓기업에 기회",
@@ -6575,28 +6597,6 @@
   "org": "지역난방",
   "id": "3361e4229a6c78fd",
   "important": 1,
-  "first_seen": "2026-12-22 11:53:34"
- },
- {
-  "source": "경찰연합신문",
-  "category": "news",
-  "title": "한국지역난방공사 수원지사, 영통구에 장학금 1천만 원 기탁:경찰연합신문",
-  "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1KM0tYVHV1V2l0ZjcxNzhqU0VxbDF1RmVVQjZZb09NUE55T2VYMDIzOF83YnQ4TzRoQkFpOXNLSWpjN1k4ZkYxX3FGLTE5VDZQOE1aWXZQVU9nS2hDQ2tWRVFUMGQtR1c2NEVUd1Bac2VOaTlOdEY1dtIBbEFVX3lxTFBBdzE2WnYwc1BORWE1eC0tUUg2YWlMOFZmZ0JaVHNjbWM2aWF4WHNERFl1TEotYkx5MFVZdGNia0h4MEY0d0tjYWpGQjZNMFNzRWtINmhZdGpHbWQ0ZmtkeFM4TkV5NUtLbDFhOQ?oc=5",
-  "date": "2026-12-22 08:58",
-  "org": "지역난방",
-  "id": "70cd1907c809d4aa",
-  "important": 1,
-  "first_seen": "2026-12-22 11:53:34"
- },
- {
-  "source": "조선일보",
-  "category": "news",
-  "title": "단지 클수록 가구당 공용관리비 부담 낮아... 총액은 난방방식 따라 달라",
-  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdlVEb3AxejRNUFdKSlM0YnJKdWF0VUhuUUlFOGRtZEoyVHhrcVNIakJWU2hlYXplOVBDTlNJVGlzVEhENndlLXBaSFRrYldRV3FTaUJWNFpqVDVLMnphQ2xKYlVGRmtmNDZOS0toODRLcG9rOGZnMHB6TlJSc0dIcGFzbDVPWElG?oc=5",
-  "date": "2026-12-22 08:47",
-  "org": "지역난방",
-  "id": "a8ac84a4c977162e",
-  "important": 0,
   "first_seen": "2026-12-22 11:53:34"
  }
 ]
