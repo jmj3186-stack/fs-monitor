@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 10:42:29",
+ "updated": "2026-12-27 16:49:50",
  "jobs": [
   {
    "key": "kpx",
@@ -13,15 +13,15 @@
    "key": "mcee",
    "label": "기후에너지환경부",
    "ok": true,
-   "count": 21,
-   "secs": 4.0,
+   "count": 20,
+   "secs": 4.1,
    "error": ""
   },
   {
    "key": "news",
    "label": "뉴스",
    "ok": true,
-   "count": 87,
+   "count": 89,
    "secs": 2.2,
    "error": ""
   },
