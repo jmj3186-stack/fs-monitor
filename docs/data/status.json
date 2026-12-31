@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01 01:59:40",
+ "updated": "2027-01-01 07:36:19",
  "jobs": [
   {
    "key": "kpx",
    "label": "전력거래소",
    "ok": true,
    "count": 46,
-   "secs": 4.2,
+   "secs": 5.0,
    "error": ""
   },
   {
@@ -22,7 +22,7 @@
    "label": "뉴스",
    "ok": true,
    "count": 201,
-   "secs": 2.1,
+   "secs": 2.6,
    "error": ""
   },
   {
@@ -38,7 +38,7 @@
    "label": "SMP",
    "ok": true,
    "count": 7,
-   "secs": 1.0,
+   "secs": 1.2,
    "error": ""
   }
  ],
