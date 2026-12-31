@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-31 10:52:09",
+ "updated": "2026-12-31 17:56:37",
  "jobs": [
   {
    "key": "kpx",
    "label": "전력거래소",
    "ok": true,
    "count": 46,
-   "secs": 5.1,
+   "secs": 4.3,
    "error": ""
   },
   {
@@ -14,7 +14,7 @@
    "label": "기후에너지환경부",
    "ok": true,
    "count": 16,
-   "secs": 3.3,
+   "secs": 2.9,
    "error": ""
   },
   {
@@ -22,7 +22,7 @@
    "label": "뉴스",
    "ok": true,
    "count": 201,
-   "secs": 2.6,
+   "secs": 2.4,
    "error": ""
   },
   {
@@ -30,7 +30,7 @@
    "label": "국제 유가·가스",
    "ok": true,
    "count": 5,
-   "secs": 0.3,
+   "secs": 0.4,
    "error": ""
   },
   {
