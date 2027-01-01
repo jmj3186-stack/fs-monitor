@@ -1,5 +1,115 @@
 [
  {
+  "source": "이투뉴스",
+  "category": "news",
+  "title": "석유 최고가격제 9개월만에 해제",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBTYTZGZTJnTV9Cb0xpaFlrdHdpS0I3U0VhWGltcVNEMnFoX1B6LWRkWmtlTWhVZGtVZDBGdVJrMlU2ZzVjYThJT19XT3FHenlmWUdYYXJDUXFTcjA4a1R0eE5wbG1qMGfSAWtBVV95cUxNSF85b1BiSFJuOTYyVVVheWVVSzgzQzJpSUdmTzdOVzNJbFlSMWhhY3U3VDBFWHlYX0tyUVFteEtXRVNFbWswMXdVbkI2OXBMS0lLN2V1SDZQMW5mMzNQelZtT3J5Z3NSRVhmRQ?oc=5",
+  "date": "2027-01-02 00:51",
+  "org": "집단에너지",
+  "id": "2801972721d4343a",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "K뉴스통신",
+  "category": "news",
+  "title": "고양시 난방용 온수관 파열…강추위 속 1600세대 공급 중단",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE52VmxjbUhJZ1JUQ2NwREk2U29KeU5VUjF4VHhLYVYwMEtjVWJET1AxdUtrSDdkalY0ZXBkMk1ZR2Rmcm9rbmNtNU4xVHJqWHB3MFdVZXdTM29VbWN1VUdoSkM2cElsUGPSAWtBVV95cUxOUzBpUU9ycUFkcXlVd185ZU5NMXppRUhjWERENEswZ1dxOVZqVEN4NURMSkgyNk9sVThDa3YwbUVvenJQYndfQ3B5UkdWNWRJRUdLZHVpcURKV2NibWduX2YxWmNUdmJiVnl2VQ?oc=5",
+  "date": "2027-01-02 00:38",
+  "org": "지역난방",
+  "id": "7985416659d30b64",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "news.sbs.co.kr",
+  "category": "news",
+  "title": "경기 고양시 온수관 파열…11시간 만에 복구",
+  "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVWZNLVRpbHloWFZERFhDQV8yQ2NVUHJVSWVDRkFoSEF3aHJGVU9GQ3RlRzl4cVZyamYyVEVOb3hiamRXTFdkV0JwMlZnbnVkT3FEel9HNUs5Z3AtSWlkU0xXWGJLaks3am9XcnNxb21nd1dhTUlLSzF3OGN5T0w3RkhPcUhCS0E?oc=5",
+  "date": "2027-01-01 23:59",
+  "org": "지역난방",
+  "id": "763b8eac66a262c0",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "독립신문",
+  "category": "news",
+  "title": "[2027 신년 원자력 기획] 美 텍사스 데이터센터에 130GW 이상 전력 필요… AI 시대, 전력이 곧 국가경쟁력이다",
+  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VSVFsTTAzazRWejJrT0dKeGRWa015Q2RPTkM0NGJmcFBTSDdxaUlkU0xTZm1kRDVKckwzZllOQWNEQnVwd2YzTVRrYXdlYkQ0Q3VDOV9aS3VjM1NfLUo5QTBtUGhDOEhRaGVV?oc=5",
+  "date": "2027-01-01 23:16",
+  "org": "전력수급기본계획",
+  "id": "c5a371fdb378ef8a",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "에너지타임즈",
+  "category": "news",
+  "title": "열병합 불시정지 막는다…한난, 전력계통 자동화·표준화 추진",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBZanBGcTZwVzYwRmI5NjkxX1I4RUJoeUNNM0loUHNfLUVVc0F0UnNBU0k0WVlmbGFaZU9zLUxNMEVnR2lQaWFwVkJNanNTLTUtUXVtQU1aZU5yYmMwYmhuNHY1dFcydkY5M1Izbg?oc=5",
+  "date": "2027-01-01 21:49",
+  "org": "집단에너지",
+  "id": "9270db6e1b99e22d",
+  "important": 1,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "재경일보",
+  "category": "news",
+  "title": "고양 행신동 난방용 온수관 파열…1,600세대 공급 중단",
+  "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBmeUM2QVMwOWotTXQyc2c3X3dEV1d1d2pQTEVEV1N1Sl8xUUJmeklCQ2FENTh1R3l5TkhSUGZOVTE1eXpNdGFzVDZlOA?oc=5",
+  "date": "2027-01-01 21:15",
+  "org": "지역난방",
+  "id": "98087322f1db5396",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "연합뉴스TV",
+  "category": "news",
+  "title": "강추위에 아파트 온수·난방 끊겨…곳곳 교통사고도",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE12NV9la1Y0QkZpVlNxdEVnWnppUV9QZXExZ1MyeU8wd1JsUHo0Rl9rVFRSejVsOHlJRGVDc0VDcHdwYVFkanRUWEZ1SkNBSXMybl90S3h4V3VQaElMRUlkZm9Bbkk0MWs?oc=5",
+  "date": "2027-01-01 20:09",
+  "org": "지역난방",
+  "id": "7ebc8486db08f853",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "울산MBC",
+  "category": "news",
+  "title": "타이어 펑크로 정차한 차량 들이받아 70대 경상",
+  "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5iZTRvNmlZUGRzTTR1d3RNcFJlM3pPSlN2RERRVlVHVjlsZGM1NkN5QWY0Q2N0U3UxOE1pSWJyM0NFVXdVSWZTNTY4YmNvQQ?oc=5",
+  "date": "2026-12-31 16:55",
+  "org": "분산에너지 특구",
+  "id": "3e057460f9bd8a1a",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "지금제주",
+  "category": "news",
+  "title": "제주도·제주센터 투자기업 '브이피피랩', 100억 원 규모 시리즈B 투자유치 추진",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBLdjZ4b085WVBGdVFuVzhPcnR0a3lpV3g1TDB4WlQ4bXlDeGhuME1UZHZfTkU2Zy01UnpEaXlka3RHQzFRTGtTQlZ3NkZabklNQUU1TFZEd05GMnFjY3JKOHBUa0lxamxzOFhBTnpn?oc=5",
+  "date": "2026-12-31 16:02",
+  "org": "분산에너지 특구",
+  "id": "6acb7eafbeb27a0c",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
+  "source": "울산MBC",
+  "category": "news",
+  "title": "북구, 일자리 창출 종합계획 추진",
+  "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBPZEhXTkZCdFpvWUQzSU5yOUR6V2JGQkVQcXJ1OWJNYkFpV191SHgyaGpuU3JFU1pVOFpzTjVYWFloMTQxQVR4U2hheUw2dw?oc=5",
+  "date": "2026-12-31 11:02",
+  "org": "분산에너지 특구",
+  "id": "daeade37893880a3",
+  "important": 0,
+  "first_seen": "2027-01-02 03:56:56"
+ },
+ {
   "source": "컨슈머타임스",
   "category": "news",
   "title": "지역난방공사, 자체 개발 'Smart 전력계통 자동절체 시스템' 5개 발전소 적용 완료",
@@ -6488,115 +6598,5 @@
   "id": "ce2ddfc213124758",
   "important": 0,
   "first_seen": "2026-12-28 11:49:11"
- },
- {
-  "source": "뉴스펭귄",
-  "category": "news",
-  "title": "\"정부 재생에너지 확대 외치는데, 한전은 화석연료 투자 고집\"",
-  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBkYmtYUVk3Q3o4TzZ3UTNod21tWjhzRUdpMkRSczdwNVdaY0RTZnJDRUltX1VRLVZkUmpGZVdNeVhDSTRnbmMwOWRaakdiMUswaXhGX3FIemdnUk5JVGR1TTFYRGNVcjRYOXFEcEZB0gFyQVVfeXFMT1ByQnBSbUw2Ym5Vb3NINmZQMWZOWlMxbXNYbGw3Q2hzZGNndDlNcFhYZFFCOXlRYmdhZU95WFRHa3BJLVE0WExFYlM0M3pNeTZIdm9OOE9xaENTX2lQM0xsNXZtdWlIcVk1MGR4elVnSHRR?oc=5",
-  "date": "2026-12-28 07:10",
-  "org": "전력수급기본계획",
-  "id": "2c56eb904037e20e",
-  "important": 0,
-  "first_seen": "2026-12-28 11:49:11"
- },
- {
-  "source": "이넷뉴스",
-  "category": "news",
-  "title": "[이넷뉴스 브랜드평판] HD현대일렉트릭, 전기장비 상장기업 12월 1위... LS ELECTRIC, 효성중공업 뒤이어",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5iUHJjMEhRVDBCTUtta3Rpd2JnUzUwTTZCZ1BoU2h5VzU1RTBKTUxtOEtkNzBpaTVVdWRzWWdlMGxYN05rLW80XzJGOFBndWgyTUs2dkt2S1ZjWW93Nm1GUnhoVTZTRzdMTU9RV9IBcEFVX3lxTE9MMWlQQXJXWHU0YWFPVTI0VF9uZEd1SWxERjg1QktuUldBcTZjWkl2Nm5uNUlGUG1hMHBtRENmY2pTR1dTVkIxa2x6SzR0ZE9uNFRtZXp5dktudnpVRkVfa09QbjMyMEYtVm9PYnJUTG4?oc=5",
-  "date": "2026-12-28 06:20",
-  "org": "집단에너지",
-  "id": "6742561d796704ca",
-  "important": 0,
-  "first_seen": "2026-12-28 11:49:11"
- },
- {
-  "source": "이넷뉴스",
-  "category": "news",
-  "title": "[브랜드평판] 유한양행, 건강기능식품 12월 1위... 고려은단, 일동제약 뒤이어",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBuX1pheG1xeG1sdnA3WEYyOWoxZ2prYktkNzI3Qkc0TlVrY1MtenNYVGc0WkpEajNoMTcyOHJFSm5WSFJjbEF0YmtrVTlfS3FCRklvOWlDaS0xZnVqUWl5OWktWFpONFNvRGZoYtIBcEFVX3lxTFBjSG5tZkFXZnZFZmZTVE5iT1ZBQWZwV3NlQ2RuUkItTDcxN3NMWDR4TE1DMWlXR3ZwdHZ1VU82RE9kNkp2bWgyTHF3Nm9LcGpkVHJXclFfUHJDTzl6WVRaM21qRURmdHJxaWZMdk5fT0s?oc=5",
-  "date": "2026-12-28 06:20",
-  "org": "집단에너지",
-  "id": "9adf2503862119e6",
-  "important": 0,
-  "first_seen": "2026-12-28 11:49:11"
- },
- {
-  "source": "NGTV",
-  "category": "news",
-  "title": "나주시, “2차 공공기관 빛가람혁신도시 이전 환영”",
-  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE44MmhJTkJUdjdNN09iRVJYaGVub0lJWVJteWZSRVJsU01fX0E2NzI5TDJHS3NHSHRYdHdXUldYOFhtOUVmMUg2Y3pPZzJMbmpxVG04RnQxNHlkT3RzYmxnNy1oUQ?oc=5",
-  "date": "2026-12-28 02:36",
-  "org": "지역난방",
-  "id": "8d4534a0f360cc81",
-  "important": 0,
-  "first_seen": "2026-12-28 11:49:11"
- },
- {
-  "source": "KPX 공지사항",
-  "category": "notice",
-  "title": "[모집공고] 한국전력거래소 비상임이사 후보자 모집",
-  "url": "https://www.kpx.or.kr/board.es?mid=a11201000000&bid=0042&act=view&list_no=78757",
-  "date": "2026-12-28",
-  "org": "기획실",
-  "id": "efeab0a19225e6f8",
-  "important": 0,
-  "first_seen": "2026-12-28 11:49:11"
- },
- {
-  "source": "투데이에너지",
-  "category": "news",
-  "title": "[분석] 2027 에너지·환경·자원 ‘슈퍼예산’ 해부(1)",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5pSkVlRE1uQzNNN0pHN1QyWXQ5bDJBMjdXSTJ5eUhMYUhEd04yTmE1MGctMEtfX3dHaEpra1hpRzJGdGNucC0waXRHdWsxWFU2Y3VPQUktNW1tMGI3NUh5dTJzeHRvTmR2Q3N4dA?oc=5",
-  "date": "2026-12-28 08:00",
-  "org": "집단에너지",
-  "id": "624c19f75b741700",
-  "important": 0,
-  "first_seen": "2026-12-28 08:06:24"
- },
- {
-  "source": "뉴시스",
-  "category": "news",
-  "title": "[뉴시스선정 충북 10대 뉴스]지방선거 풍랑 속 미래 기반 다졌다",
-  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkRnVxZmNiMS13cE9JZ2U1SUs3ZjIzcWpBczVxVW1ndWlWMnlwMHlHZzV2WEFpQVBUcVZCUnk4dDFkc0ExU245T2FLa0hsUzBmNkZXdGtqU2JEREd4OHRqaNIBeEFVX3lxTE53Q3NMQUpxSDBMMXhWNTNrcXphTll6ZXR2M2xSOGpNa2w1M3l2Ym9WSlBYWjZDcG1hNFlVNHM2UkFjaXFVZmN2VEF6SVpKSTJVa1RBOC1PM1o0VGIxeDdzZ1AzUnVEQUk5ZE5oX3JCM3BTaFlDZWdiRw?oc=5",
-  "date": "2026-12-28 08:00",
-  "org": "지역난방",
-  "id": "702f4161d0a0c4e8",
-  "important": 0,
-  "first_seen": "2026-12-28 08:06:24"
- },
- {
-  "source": "이투데이",
-  "category": "news",
-  "title": "대신證 “12차 전기본 원전 증설 규모 기대치 웃돌 가능성…두산에너빌리티·한전기술 주목”",
-  "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1qNUFHUzBMYVBDeWlhV3NCVHhRVnNIN0lUWDhSbDRxRTJiQl9lYlNoWTF1d2d0YWZ1OHJfUW5ic0RsYVNMTl81RW44Z0Nsakg5UFh1cw?oc=5",
-  "date": "2026-12-28 07:59",
-  "org": "전력수급기본계획",
-  "id": "ed37ea012cad77ca",
-  "important": 1,
-  "first_seen": "2026-12-28 08:06:24"
- },
- {
-  "source": "여주신문",
-  "category": "news",
-  "title": "신륵노인복지센터 동절기 김장김치 나눔 행사 실시",
-  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8yN0FFemRBZml2U0p6eWZ6Q25QckxLTmxmc2Zic0dhaVQtaFFETGpiNzlHQnZQMmRHQ3Blcks0WDdYSndqaklmcUx1ak1BaTNZWFctS2dCQUFvUlFHR2pQWHd1aEc2dGhZZ0RIRDNR?oc=5",
-  "date": "2026-12-28 07:56",
-  "org": "분산에너지 특구",
-  "id": "5f603cb5aa1193a8",
-  "important": 0,
-  "first_seen": "2026-12-28 08:06:24"
- },
- {
-  "source": "www.reporternside.com",
-  "category": "news",
-  "title": "고성군, 전국 첫 바이오자원형 분산에너지 특구 선정…110억 원 투입",
-  "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5fWDMtaGswUDJqOU9RRWRzcW1iM2NDanUtU3BBWk5SWXQ4T2g0NGJ2OU1vdFlUd0tJcjkwbEJXNjhzR2lQaGZvNGhXYXhoMnUxMnVoLVczcW84OFRvQTVBUmpfMlFteHFyQlJ4N195OU5Gdw?oc=5",
-  "date": "2026-12-28 07:50",
-  "org": "분산에너지 특구",
-  "id": "d6f7441501439a24",
-  "important": 1,
-  "first_seen": "2026-12-28 08:06:24"
  }
 ]
